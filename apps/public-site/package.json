@@ -1,0 +1,42 @@
+{
+  "name": "community-launch-astro",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "author": "Gregory Lyon",
+  "license": "MIT",
+  "homepage": "https://github.com/lyon-rgb/community-launch",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lyon-rgb/community-launch"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/react": "^7.1.10",
+    "@vanilla-extract/css": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vanilla-extract/vite-plugin": "^5.2.6",
+    "vitest": "catalog:"
+  },
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "start": "astro dev",
+    "preview": "astro preview",
+    "astro": "astro",
+    "lint": "eslint",
+    "test": "vitest",
+    "updateDependencies": "ncu --doctor -u --doctorTest \"npm run doctorTest\"",
+    "doctorTest": "npm run build && npm run test -- --silent"
+  }
+}
