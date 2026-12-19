@@ -32,10 +32,10 @@
     "build": "astro build",
     "dev": "astro dev",
     "doctorTest": "npm run build && npm run test -- --silent",
-    "lint": "eslint",
     "preview": "astro preview",
     "start": "astro dev",
     "test": "vitest",
+    "typecheck": "astro check",
     "updateDependencies": "ncu --doctor -u --doctorTest \"npm run doctorTest\""
   },
   "type": "module"

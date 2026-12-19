@@ -19,6 +19,7 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [...vanillaExtractPlugin()],
+    // biome-ignore lint/suspicious/noExplicitAny: Vite plugin type mismatch across peer versions
+    plugins: [vanillaExtractPlugin() as any],
   },
 });

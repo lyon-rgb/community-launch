@@ -129,7 +129,7 @@ The initial supported locales are English and Spanish:
 Public-site MDX content lives in:
 
 ```txt
-apps/public-site/src/pages/
+apps/public-site/src/content/pages/
 ```
 
 Each language switch must navigate to an equivalent translated page whenever that translation exists.
