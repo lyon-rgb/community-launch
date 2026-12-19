@@ -6,6 +6,8 @@
   "devDependencies": {
     "@astrojs/check": "catalog:",
     "@biomejs/biome": "catalog:",
+    "@cspell/dict-es-es": "catalog:",
+    "cspell": "catalog:",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "syncpack": "^15.6.0",
@@ -31,6 +33,7 @@
     "deps:sync": "syncpack fix",
     "deps:update": "syncpack update --interactive",
     "dev": "pnpm -r --parallel dev",
+    "spellcheck": "cspell \"**\" --no-progress",
     "tidy": "pnpm deps:format && biome check --write .",
     "typecheck": "pnpm -r --if-present typecheck",
     "verify": "pnpm deps:formatCheck && biome check . && pnpm typecheck"
