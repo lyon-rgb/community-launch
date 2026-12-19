@@ -4,13 +4,11 @@
   "version": "1.0.0",
   "author": "Gregory Lyon",
   "devDependencies": {
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
+    "@biomejs/biome": "catalog:",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
-    "prettier": "^3.10.3",
-    "syncpack": "^15.5.0",
-    "typescript": "^7.0.2"
+    "syncpack": "^15.6.0",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=26.0.0 <27.0.0",
@@ -18,12 +16,8 @@
   },
   "license": "MIT",
   "lint-staged": {
-    "**/*.{ts,tsx,astro}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "**/*.{css,json,md}": [
-      "prettier --write"
+    "**/*.{js,jsx,ts,tsx,astro,css,json,md}": [
+      "biome check --write --no-errors-on-unmatched"
     ]
   },
   "private": true,
@@ -31,9 +25,13 @@
     "build": "pnpm -r build",
     "deps:audit": "pnpm install && pnpm audit --fix && pnpm audit --ignore-unfixable",
     "deps:format": "syncpack format",
+    "deps:formatCheck": "syncpack format --check",
     "deps:lint": "syncpack lint",
     "deps:sync": "syncpack fix",
     "deps:update": "syncpack update --interactive",
-    "dev": "pnpm -r --parallel dev"
+    "dev": "pnpm -r --parallel dev",
+    "tidy": "pnpm deps:format && biome check --write .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "verify": "pnpm deps:formatCheck && biome check . && pnpm typecheck"
   }
 }
