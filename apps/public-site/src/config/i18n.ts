@@ -1,54 +1,64 @@
-import { getRelativeLocaleUrl, pathHasLocale } from "astro:i18n";
+import { getRelativeLocaleUrl, pathHasLocale } from 'astro:i18n';
 
 export const translations = {
   en: {
-    label: "English",
-    shortLabel: "EN",
+    label: 'English',
+    shortLabel: 'EN',
     site: {
-      title: "Community Launch",
-      slogan: "Let's start a community."
+      title: 'Community Launch',
+      slogan: "Let's start a community.",
     },
     nav: {
-      ariaPrimary: "Primary navigation",
-      ariaLanguage: "Language",
-      home: "Home",
-      howItWorks: "How it works",
-      start: "Start a community",
-      resources: "Resources",
-      mission: "Mission",
-      privacy: "Privacy Policy",
-      terms: "Terms of Service",
-      contact: "Contact",
+      ariaPrimary: 'Primary navigation',
+      ariaLanguage: 'Language',
+      home: 'Home',
+      howItWorks: 'How it works',
+      start: 'Start a community',
+      resources: 'Resources',
+      mission: 'Mission',
+      privacy: 'Privacy Policy',
+      terms: 'Terms of Service',
+      contact: 'Contact',
     },
     footer: {
-      ariaNav: "Footer navigation",
-      ariaLegal: "Legal",
-      rights: "All rights reserved.",
+      ariaNav: 'Footer navigation',
+      ariaLegal: 'Legal',
+      rights: 'All rights reserved.',
+    },
+    theme: {
+      dark: 'Dark mode',
+      light: 'Light mode',
+      ariaToggle: 'Toggle dark and light mode',
     },
   },
   es: {
-    label: "Español",
-    shortLabel: "ES",
+    label: 'Español',
+    shortLabel: 'ES',
     site: {
-      title: "Community Launch",
-      slogan: "Let's start a community."
+      title: 'Community Launch',
+      slogan: "Let's start a community.",
     },
     nav: {
-      ariaPrimary: "Primary navigation",
-      ariaLanguage: "Language",
-      home: "Home",
-      howItWorks: "How it works",
-      start: "Start a community",
-      resources: "Resources",
-      mission: "Mission",
-      privacy: "Privacy Policy",
-      terms: "Terms of Service",
-      contact: "Contact",
+      ariaPrimary: 'Primary navigation',
+      ariaLanguage: 'Language',
+      home: 'Home',
+      howItWorks: 'How it works',
+      start: 'Start a community',
+      resources: 'Resources',
+      mission: 'Mission',
+      privacy: 'Privacy Policy',
+      terms: 'Terms of Service',
+      contact: 'Contact',
     },
     footer: {
-      ariaNav: "Footer navigation",
-      ariaLegal: "Legal",
-      rights: "All rights reserved.",
+      ariaNav: 'Footer navigation',
+      ariaLegal: 'Legal',
+      rights: 'All rights reserved.',
+    },
+    theme: {
+      dark: 'Dark mode',
+      light: 'Light mode',
+      ariaToggle: 'Toggle dark and light mode',
     },
   },
 } as const;
@@ -56,7 +66,7 @@ export const translations = {
 export type Locale = keyof typeof translations;
 export type LocaleEntry = (typeof translations)[Locale];
 
-export const defaultLocale: Locale = "en";
+export const defaultLocale: Locale = 'en';
 export const allLocales = Object.keys(translations) as Locale[];
 
 /**
@@ -115,21 +125,18 @@ export type I18nContext = {
  * @param astro - Subset of the `Astro` global (`currentLocale` and `url`) for the active request.
  * @returns An {@link I18nContext} with the active locale, translation map, URL builders, and alternates.
  */
-export function createI18nContext(astro: {
-  currentLocale?: string;
-  url: URL;
-}) {
+export function createI18nContext(astro: { currentLocale?: string; url: URL }) {
   const locale = resolveLocale(astro.currentLocale);
   const t = translations[locale];
 
   // Split pathname into non-empty segments (e.g. "/es/mission/" -> ["es", "mission"])
-  const segments = astro.url.pathname.split("/").filter(Boolean);
+  const segments = astro.url.pathname.split('/').filter(Boolean);
   // Drop the leading locale segment if present so routeSlug is locale-free (e.g. "mission" or "")
   const routeSlug = pathHasLocale(astro.url.pathname)
-    ? segments.slice(1).join("/")
-    : segments.join("/");
+    ? segments.slice(1).join('/')
+    : segments.join('/');
 
-  const href = (path = "") => getRelativeLocaleUrl(locale, path);
+  const href = (path = '') => getRelativeLocaleUrl(locale, path);
   const switchLocaleHref = (targetLocale: Locale) =>
     getRelativeLocaleUrl(targetLocale, routeSlug);
 

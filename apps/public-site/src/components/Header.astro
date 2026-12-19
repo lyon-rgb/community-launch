@@ -26,8 +26,7 @@ const ariaCurrent = (target: string) =>
   </a>
 
   <nav aria-label={t.nav.ariaPrimary}>
-    {/* `role="list"` preserves screen-reader list semantics in Safari/VoiceOver when CSS sets `list-style: none` */}
-    <ul role="list">
+    <ul>
       {primaryNav.map((link) => (
         <li>
           <a href={link.href} aria-current={ariaCurrent(link.href)}>

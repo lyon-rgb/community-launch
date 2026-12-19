@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
-import SiteLayout from '@/layouts/SiteLayout.astro';
 import { getPageStaticPaths } from '@/config/content';
+import SiteLayout from '@/layouts/SiteLayout.astro';
 
 // Required in SSG mode so Astro pre-renders every published locale/slug URL at build time
 export const getStaticPaths = getPageStaticPaths;

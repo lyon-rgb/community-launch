@@ -8,7 +8,7 @@ The goal is to make it easier for people to find or start a low-cost local gathe
 
 - **Small groups:** Find or start a recurring local gathering.
 - **Neighborhood rituals:** Create simple activities people can return to.
-- **Third places:** Discover welcoming spaces such as libraries, cafés,  parks, and community centers.
+- **Third places:** Discover welcoming spaces such as libraries, cafés, parks, and community centers.
 - **Community resources:** Share local knowledge and practical starter guides.
 - **Local projects:** Bring people together around a shared neighborhood goal.
 

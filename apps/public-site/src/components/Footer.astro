@@ -13,10 +13,10 @@ const currentYear = new Date().getFullYear();
   <div>
     {/* Brand mark & short tagline */}
     <div>
-      <a href={href()} aria-label={t.nav.home}>
+      <a href={href()}>
         <img
           src={logo.src}
-          alt=""
+          alt={t.nav.home}
           width={Math.round((logo.width / logo.height) * 48)}
           height={48}
         />
@@ -26,8 +26,7 @@ const currentYear = new Date().getFullYear();
 
     {/* Primary site links mirroring the header */}
     <nav aria-label={t.footer.ariaNav}>
-      {/* `role="list"` preserves screen-reader list semantics in Safari/VoiceOver when CSS sets `list-style: none` */}
-      <ul role="list">
+      <ul>
         {primaryNav.map((link) => (
           <li>
             <a href={link.href}>{link.label}</a>
@@ -38,7 +37,7 @@ const currentYear = new Date().getFullYear();
 
     {/* Legal & utility links */}
     <nav aria-label={t.footer.ariaLegal}>
-      <ul role="list">
+      <ul>
         {legalNav.map((link) => (
           <li>
             <a href={link.href}>{link.label}</a>
@@ -50,8 +49,6 @@ const currentYear = new Date().getFullYear();
 
   {/* Bottom copyright bar */}
   <div>
-    <p>
-      &copy; {currentYear} {t.site.title}. {t.footer.rights}
-    </p>
+    <p>&copy; {currentYear} {t.site.title}. {t.footer.rights}</p>
   </div>
 </footer>

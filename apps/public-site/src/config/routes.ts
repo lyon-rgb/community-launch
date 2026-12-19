@@ -29,7 +29,10 @@ export const ROUTES = {
  * @param i18n - Active {@link I18nContext} providing `href` and translated `t` strings.
  * @returns Pre-resolved `primaryNav` and `legalNav` arrays ready for template mapping.
  */
-export function getSiteNavigation({ href, t }: Pick<I18nContext, 'href' | 't'>): {
+export function getSiteNavigation({
+  href,
+  t,
+}: Pick<I18nContext, 'href' | 't'>): {
   primaryNav: NavLink[];
   legalNav: NavLink[];
 } {

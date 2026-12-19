@@ -156,13 +156,13 @@ If the maintainer cannot monitor concerns and remove problematic listings, v1 wi
 
 ### Offline states
 
-| Action | Offline behavior |
-|---|---|
-| View public content | Show cached content if available |
-| Browse live map | Say a connection is needed |
-| Create a draft | Save on device and mark as unsynced |
-| Save UI preferences | Store on device |
-| Join a group | Block submit and offer retry when online |
+| Action              | Offline behavior                         |
+| ------------------- | ---------------------------------------- |
+| View public content | Show cached content if available         |
+| Browse live map     | Say a connection is needed               |
+| Create a draft      | Save on device and mark as unsynced      |
+| Save UI preferences | Store on device                          |
+| Join a group        | Block submit and offer retry when online |
 
 ## Primary product metrics
 
@@ -170,10 +170,10 @@ The platform should not optimize for clicks, feed activity, or time on site.
 
 Primary measures:
 
-| Metric | Definition |
-|---|---|
-| Repeat attendance | A person attends the same small gathering at least three times |
+| Metric             | Definition                                                            |
+| ------------------ | --------------------------------------------------------------------- |
+| Repeat attendance  | A person attends the same small gathering at least three times        |
 | Reported belonging | Optional participant indication of feeling welcomed or more connected |
-| Group continuity | A recurring group continues meeting over time |
-| Local contribution | Useful additions to places, guides, or resource commons |
-| Graduation | Stable groups move to independently owned coordination tools |
+| Group continuity   | A recurring group continues meeting over time                         |
+| Local contribution | Useful additions to places, guides, or resource commons               |
+| Graduation         | Stable groups move to independently owned coordination tools          |

@@ -4,12 +4,12 @@
 
 People may begin from several routes:
 
-| Entry point | User intent | Destination |
-|---|---|---|
-| Home page | Learn what the project is | Mission, how it works, starter pathways |
-| Explore | Find something nearby | Places, groups, rituals, filters |
-| Start a community | Create a recurring gathering | Community template and setup flow |
-| Community host | Offer a location or support | Business/community-host tools |
+| Entry point       | User intent                  | Destination                             |
+| ----------------- | ---------------------------- | --------------------------------------- |
+| Home page         | Learn what the project is    | Mission, how it works, starter pathways |
+| Explore           | Find something nearby        | Places, groups, rituals, filters        |
+| Start a community | Create a recurring gathering | Community template and setup flow       |
+| Community host    | Offer a location or support  | Business/community-host tools           |
 
 ## Flow 1: Discover a local gathering
 
@@ -45,11 +45,11 @@ Help a person find a recurring small gathering that feels practical, accessible,
 
 ### Empty states
 
-| Situation | Message or action |
-|---|---|
+| Situation                            | Message or action                                                                                 |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | No groups or places match the search | Suggest searching a broader area. Offer a Start a community pathway and a link to starter guides. |
-| No matching with filters | Explain that no current result matches and allow filters to be adjusted. |
-| Offline | Show previously saved results where available and explain that live results cannot load |
+| No matching with filters             | Explain that no current result matches and allow filters to be adjusted.                          |
+| Offline                              | Show previously saved results where available and explain that live results cannot load           |
 
 ### Success condition
 
@@ -118,8 +118,8 @@ Help a person start a small, practical gathering without needing event-planning 
    - Group name
    - Purpose
    - Location, one of the following:
-      - Public location: Show the venue and address on the group page.
-      - General area: Show the neighborhood publicly; share the exact location with approved participants through the app.
+     - Public location: Show the venue and address on the group page.
+     - General area: Show the neighborhood publicly; share the exact location with approved participants through the app.
    - Intended group size
    - Recurring schedule
    - Accessibility details
