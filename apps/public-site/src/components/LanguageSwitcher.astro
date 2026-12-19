@@ -1,0 +1,20 @@
+---
+import { createI18nContext } from '@/config/i18n';
+
+const { t, switchLocaleHref, alternates } = createI18nContext(Astro);
+---
+
+<ul aria-label={t.nav.ariaLanguage}>
+  {alternates.map(([targetLocale, entry]) => (
+    <li>
+      <a
+        href={switchLocaleHref(targetLocale)}
+        hreflang={targetLocale}
+        lang={targetLocale}
+      >
+        {entry.label}
+      </a>
+    </li>
+    ))
+  }
+</ul>
