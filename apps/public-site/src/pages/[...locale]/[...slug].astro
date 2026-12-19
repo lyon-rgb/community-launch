@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { getPageStaticPaths } from '@/config/content';
+
+// Stamps out every published MDX page across all configured locales from one route file
+export const getStaticPaths = getPageStaticPaths;
+
+// https://docs.astro.build/en/guides/content-collections/
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<SiteLayout title={entry.data.title} description={entry.data.summary}>
+  <Content />
+</SiteLayout>
