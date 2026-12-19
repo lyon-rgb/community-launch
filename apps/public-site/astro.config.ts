@@ -6,7 +6,9 @@ import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 
 // https://astro.build/config
 export default defineConfig({
-  // @ts-expect-error TS 2321 recursion across pnpm peer copies of AstroIntegration
+  // Static Site Generation (SSG): pre-renders all routes to static HTML at build time
+  // for hosting on AWS S3 + CloudFront (no Node/SSR runtime required).
+  output: 'static',
   integrations: [mdx(), react()],
   i18n: {
     locales: ['en', 'es'],
