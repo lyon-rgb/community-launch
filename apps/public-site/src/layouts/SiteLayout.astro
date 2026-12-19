@@ -1,0 +1,56 @@
+---
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import { allLocales, createI18nContext, defaultLocale } from '@/config/i18n';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const { locale, t, switchLocaleHref } = createI18nContext(Astro);
+
+const siteOrigin = Astro.site ?? Astro.url.origin;
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title} | {t.site.title}</title>
+
+    {/* Render the SEO summary snippet only when the page provides a `description` prop */}
+    {description && <meta name="description" content={description} />}
+
+    {/* Declare the official, query-parameter-free URL for this page to prevent duplicate indexing */}
+    <link rel="canonical" href={canonicalUrl} />
+
+    {/* Tell search engines about every localized version of this current route (including itself) */}
+    {allLocales.map((targetLocale) => (
+      <link
+        rel="alternate"
+        hreflang={targetLocale}
+        href={new URL(switchLocaleHref(targetLocale), siteOrigin)}
+      />
+    ))}
+
+    {/* Point search engines to the default fallback language when a visitor's locale doesn't match any hreflang */}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(switchLocaleHref(defaultLocale), siteOrigin)}
+    />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
