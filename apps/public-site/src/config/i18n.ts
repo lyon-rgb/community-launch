@@ -28,7 +28,6 @@ export const translations = {
     theme: {
       dark: 'Dark mode',
       light: 'Light mode',
-      ariaToggle: 'Toggle dark and light mode',
     },
   },
   es: {
@@ -58,7 +57,6 @@ export const translations = {
     theme: {
       dark: 'Modo oscuro',
       light: 'Modo claro',
-      ariaToggle: 'Cambiar entre modo oscuro y claro',
     },
   },
 } as const;

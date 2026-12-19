@@ -3,6 +3,7 @@ import logo from '@/assets/logo.svg';
 import { createI18nContext } from '@/config/i18n';
 import { getSiteNavigation } from '@/config/routes';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 const i18n = createI18nContext(Astro);
 const { t, href } = i18n;
@@ -37,6 +38,7 @@ const ariaCurrent = (target: string) =>
     </ul>
   </nav>
 
+  <ThemeToggle />
   <details>
     <summary>{t.shortLabel}</summary>
     <LanguageSwitcher />

@@ -1,0 +1,16 @@
+---
+import { createI18nContext } from '@/config/i18n';
+
+const { t } = createI18nContext(Astro);
+---
+
+<button type="button" data-theme-toggle>
+  <span data-theme-label="light">{t.theme.dark}</span>
+  <span data-theme-label="dark">{t.theme.light}</span>
+</button>
+
+<script>
+import { initThemeToggle } from '@/scripts/theme-toggle';
+
+initThemeToggle();
+</script>
