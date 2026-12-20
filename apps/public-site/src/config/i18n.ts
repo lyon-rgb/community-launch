@@ -19,6 +19,7 @@ export const translations = {
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
       contact: 'Contact',
+      skipToContent: 'Skip to Main Content',
     },
     footer: {
       ariaNav: 'Footer navigation',
@@ -48,6 +49,7 @@ export const translations = {
       privacy: 'Política de privacidad',
       terms: 'Términos de servicio',
       contact: 'Contacto',
+      skipToContent: 'Skip to Main Content',
     },
     footer: {
       ariaNav: 'Navegación del pie de página',

@@ -1,12 +1,17 @@
 ---
+import { navStyles } from '@community-launch/ui';
 import { createI18nContext } from '@/config/i18n';
 
 const { t, switchLocaleHref, alternates } = createI18nContext(Astro);
 ---
 
-<ul aria-label={t.nav.ariaLanguage}>
+<ul
+  class={navStyles.langMenu}
+  aria-label={t.nav.ariaLanguage}
+  data-surface-elevated
+>
   {alternates.map(([targetLocale, entry]) => (
-    <li>
+    <li class={navStyles.langItem}>
       <a
         href={switchLocaleHref(targetLocale)}
         hreflang={targetLocale}

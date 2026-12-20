@@ -1,4 +1,5 @@
 ---
+import { navStyles } from '@community-launch/ui';
 import logo from '@/assets/logo.svg';
 import { createI18nContext } from '@/config/i18n';
 import { getSiteNavigation } from '@/config/routes';
@@ -9,11 +10,11 @@ const { primaryNav, legalNav } = getSiteNavigation(i18n);
 const currentYear = new Date().getFullYear();
 ---
 
-<footer>
-  <div>
+<footer class={navStyles.footer}>
+  <div class={navStyles.footerInner}>
     {/* Brand mark & short tagline */}
     <div>
-      <a href={href()}>
+      <a href={href()} class={navStyles.logoLink}>
         <img
           src={logo.src}
           alt={t.nav.home}
@@ -26,10 +27,12 @@ const currentYear = new Date().getFullYear();
 
     {/* Primary site links mirroring the header */}
     <nav aria-label={t.footer.ariaNav}>
-      <ul>
+      <ul class={navStyles.footerList}>
         {primaryNav.map((link) => (
           <li>
-            <a href={link.href}>{link.label}</a>
+            <a href={link.href} class={navStyles.navLink}>
+              {link.label}
+            </a>
           </li>
         ))}
       </ul>
@@ -37,10 +40,12 @@ const currentYear = new Date().getFullYear();
 
     {/* Legal & utility links */}
     <nav aria-label={t.footer.ariaLegal}>
-      <ul>
+      <ul class={navStyles.footerList}>
         {legalNav.map((link) => (
           <li>
-            <a href={link.href}>{link.label}</a>
+            <a href={link.href} class={navStyles.navLink}>
+              {link.label}
+            </a>
           </li>
         ))}
       </ul>
@@ -48,7 +53,7 @@ const currentYear = new Date().getFullYear();
   </div>
 
   {/* Bottom copyright bar */}
-  <div>
+  <div class={navStyles.footerBottom}>
     <p>&copy; {currentYear} {t.site.title}. {t.footer.rights}</p>
   </div>
 </footer>

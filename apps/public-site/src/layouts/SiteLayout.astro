@@ -1,4 +1,6 @@
 ---
+import '@community-launch/ui/global.css';
+import { navStyles } from '@community-launch/ui';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
 import { allLocales, createI18nContext, defaultLocale } from '@/config/i18n';
@@ -68,8 +70,9 @@ const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
     </script>
   </head>
   <body>
+    <a href="#main-content" class={navStyles.skipLink}>{t.nav.skipToContent}</a>
     <Header />
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer />
