@@ -48,8 +48,8 @@ const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
 
     {/* `is:inline` tells Astro to embed this script directly into `<head>` so it runs synchronously before `<body>` paints */}
     <script is:inline>
-    // Wrap in an IIFE (Immediately Invoked Function Expression) so `var` variables stay scoped and don't leak onto `window`
-    (() => {
+    // Named IIFE runs synchronously before `<body>` paints while keeping variables local
+    (function initTheme() {
       // Search `document.cookie` for an exact `theme=light` or `theme=dark` entry
       var match = document.cookie.match(/(?:^|;\s*)theme=(light|dark)(?:;|$)/);
 

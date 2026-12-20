@@ -1,5 +1,6 @@
 packages:
   - "apps/public-site"
+  - "packages/ui"
 
 allowBuilds:
   esbuild: true
