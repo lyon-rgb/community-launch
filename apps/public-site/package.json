@@ -9,6 +9,7 @@
     "@astrojs/react": "^7.1.10",
     "@community-launch/ui": "workspace:*",
     "@vanilla-extract/css": "catalog:",
+    "astro": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
@@ -36,7 +37,7 @@
     "preview": "astro preview",
     "start": "astro dev",
     "test": "vitest",
-    "typecheck": "astro check",
+    "typecheck": "astro sync && astro check",
     "updateDependencies": "ncu --doctor -u --doctorTest \"npm run doctorTest\""
   },
   "type": "module"
