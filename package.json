@@ -40,6 +40,6 @@
     "test": "pnpm -r --if-present test run",
     "tidy": "pnpm deps:format && biome check --write .",
     "typecheck": "pnpm -r --if-present typecheck",
-    "verify": "pnpm deps:formatCheck && biome check . && pnpm typecheck && spellcheck"
+    "verify": "pnpm deps:formatCheck && biome check . && pnpm typecheck && pnpm spellcheck"
   }
 }
