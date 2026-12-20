@@ -38,6 +38,6 @@
     "spellcheck": "cspell \"**\" --no-progress",
     "tidy": "pnpm deps:format && biome check --write .",
     "typecheck": "pnpm -r --if-present typecheck",
-    "verify": "pnpm deps:formatCheck && biome check . && pnpm typecheck"
+    "verify": "pnpm deps:formatCheck && biome check . && pnpm typecheck && spellcheck"
   }
 }
