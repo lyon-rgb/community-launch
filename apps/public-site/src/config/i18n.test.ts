@@ -30,7 +30,7 @@ describe('createI18nContext', () => {
     expect(i18n.href()).toBe('/');
     expect(i18n.href('mission')).toBe('/mission/');
     expect(i18n.href('/how-it-works/')).toBe('/how-it-works/');
-   // Switching from `/` to Spanish prefixes `/es/`
+    // Switching from `/` to Spanish prefixes `/es/`
     expect(i18n.switchLocaleHref('es')).toBe('/es/');
     // Alternates list excludes the currently active locale (`en`)
     expect(i18n.alternates).toHaveLength(1);
