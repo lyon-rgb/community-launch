@@ -34,7 +34,7 @@
     "deps:sync": "syncpack fix",
     "deps:update": "syncpack update --interactive",
     "dev": "pnpm -r --parallel dev",
-    "prepare": "husky",
+    "prepare": "husky || true",
     "spellcheck": "cspell \"**\" --no-progress",
     "test": "pnpm -r --if-present test run",
     "tidy": "pnpm deps:format && biome check --write .",
