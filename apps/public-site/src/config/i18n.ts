@@ -19,6 +19,7 @@ export const translations = {
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
       contact: 'Contact',
+      skipToContent: 'Skip to Main Content',
     },
     footer: {
       ariaNav: 'Footer navigation',
@@ -28,7 +29,6 @@ export const translations = {
     theme: {
       dark: 'Dark mode',
       light: 'Light mode',
-      ariaToggle: 'Toggle dark and light mode',
     },
   },
   es: {
@@ -49,6 +49,7 @@ export const translations = {
       privacy: 'Política de privacidad',
       terms: 'Términos de servicio',
       contact: 'Contacto',
+      skipToContent: 'Skip to Main Content',
     },
     footer: {
       ariaNav: 'Navegación del pie de página',
@@ -58,7 +59,6 @@ export const translations = {
     theme: {
       dark: 'Modo oscuro',
       light: 'Modo claro',
-      ariaToggle: 'Cambiar entre modo oscuro y claro',
     },
   },
 } as const;

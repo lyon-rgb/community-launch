@@ -1,0 +1,13 @@
+{
+  "name": "@community-launch/ui",
+  "version": "1.0.0",
+  "dependencies": {
+    "@vanilla-extract/css": "catalog:"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./global.css": "./src/global.css.ts"
+  },
+  "private": true,
+  "type": "module"
+}

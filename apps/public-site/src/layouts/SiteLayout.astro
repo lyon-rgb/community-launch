@@ -1,4 +1,6 @@
 ---
+import '@community-launch/ui/global.css';
+import { navStyles } from '@community-launch/ui';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
 import { allLocales, createI18nContext, defaultLocale } from '@/config/i18n';
@@ -45,10 +47,32 @@ const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
       hreflang="x-default"
       href={new URL(switchLocaleHref(defaultLocale), siteOrigin)}
     />
+
+    {/* `is:inline` tells Astro to embed this script directly into `<head>` so it runs synchronously before `<body>` paints */}
+    <script is:inline>
+    // Named IIFE runs synchronously before `<body>` paints while keeping variables local
+    (function initTheme() {
+      // Search `document.cookie` for an exact `theme=light` or `theme=dark` entry
+      var match = document.cookie.match(/(?:^|;\s*)theme=(light|dark)(?:;|$)/);
+
+      // Extract captured group 1 ("light" or "dark") if found, otherwise `null`
+      var saved = match ? match[1] : null;
+
+      // Ask the browser/OS if the user's system appearance is set to dark mode (`true` or `false`)
+      var systemDark = window.matchMedia(
+        '(prefers-color-scheme: dark)',
+      ).matches;
+
+      // Set `data-theme="light"` or `data-theme="dark"` directly on `<html>` (`:root`), prioritizing the saved cookie over OS preference
+      document.documentElement.dataset.theme =
+        saved || (systemDark ? 'dark' : 'light');
+    })();
+    </script>
   </head>
   <body>
+    <a href="#main-content" class={navStyles.skipLink}>{t.nav.skipToContent}</a>
     <Header />
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer />
