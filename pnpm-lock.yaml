@@ -201,6 +201,9 @@ catalogs:
     '@vanilla-extract/css':
       specifier: ^1.21.3
       version: 1.21.3
+    astro:
+      specifier: ^7.5.2
+      version: 7.5.2
     cspell:
       specifier: ^10.7.0
       version: 10.7.0
@@ -266,6 +269,9 @@ importers:
       '@vanilla-extract/css':
         specifier: 'catalog:'
         version: 1.21.3
+      astro:
+        specifier: 'catalog:'
+        version: 7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
