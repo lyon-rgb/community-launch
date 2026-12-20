@@ -1,0 +1,13 @@
+echo "🔊 Starting lint and test pre-commit checks…"
+
+pnpm exec lint-staged
+
+if [ $? -ne 0 ]; then
+  echo "⛔️ Test or linters failed. Commit aborted."
+  echo "⛔️ Please fix the failing tests and / or lint issues."
+  exit 1
+fi
+
+echo "✅ All checks passed. Proceeding with commit."
+
+exit 0
