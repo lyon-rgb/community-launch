@@ -7,7 +7,28 @@
     "**/dist/**",
     "**/.astro/**",
     "**/pnpm-lock.yaml",
-    "**/*.svg"
+    "**/*.svg",
+    "todo.md"
   ],
-  "words": ["syncpack", "satteri", "astro", "hreflang"]
+  "words": [
+    "syncpack",
+    "satteri",
+    "astro",
+    "paraglide",
+    "esbuild",
+    "astrojs",
+    "biomejs",
+    "vitest",
+    "tsconfigs",
+    "hreflang",
+    "frontmatter",
+    "viewports",
+    "mobilizon",
+    "nextcloud",
+    "kickstarter",
+    "spacehive",
+    "waitlisted",
+    "geospatial",
+    "lyon"
+  ]
 }

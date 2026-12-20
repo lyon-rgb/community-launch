@@ -32,7 +32,11 @@ const ariaCurrent = (target: string) =>
       <ul class={navStyles.navList}>
         {primaryNav.map((link) => (
           <li>
-            <a href={link.href} class={navStyles.navLink} aria-current={ariaCurrent(link.href)}>
+            <a
+              href={link.href}
+              class={navStyles.navLink}
+              aria-current={ariaCurrent(link.href)}
+            >
               {link.label}
             </a>
           </li>

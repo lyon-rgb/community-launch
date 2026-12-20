@@ -20,7 +20,8 @@
   "license": "MIT",
   "lint-staged": {
     "**/*.{js,jsx,ts,tsx,astro,css,json,md}": [
-      "biome check --write --no-errors-on-unmatched"
+      "biome check --no-errors-on-unmatched",
+      "cspell --no-progress --no-must-find-files"
     ]
   },
   "private": true,
@@ -33,9 +34,11 @@
     "deps:sync": "syncpack fix",
     "deps:update": "syncpack update --interactive",
     "dev": "pnpm -r --parallel dev",
+    "prepare": "husky || true",
     "spellcheck": "cspell \"**\" --no-progress",
+    "test": "pnpm -r --if-present test run",
     "tidy": "pnpm deps:format && biome check --write .",
     "typecheck": "pnpm -r --if-present typecheck",
-    "verify": "pnpm deps:formatCheck && biome check . && pnpm typecheck"
+    "verify": "pnpm deps:formatCheck && biome check . && pnpm typecheck && spellcheck"
   }
 }
