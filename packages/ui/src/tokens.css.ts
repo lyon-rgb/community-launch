@@ -18,6 +18,7 @@ export const vars = createGlobalThemeContract(
       accentHover: 'color-accent-hover',
       accentText: 'color-accent-text',
       focusRing: 'color-focus-ring',
+      logoOutline: 'color-logo-outline',
     },
     font: {
       body: 'font-body',

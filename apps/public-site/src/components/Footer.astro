@@ -1,5 +1,5 @@
 ---
-import { navStyles } from '@community-launch/ui';
+import { logoStyles, navStyles } from '@community-launch/ui';
 import logo from '@/assets/logo.svg';
 import { createI18nContext } from '@/config/i18n';
 import { getSiteNavigation } from '@/config/routes';
@@ -16,10 +16,11 @@ const currentYear = new Date().getFullYear();
     <div>
       <a href={href()} class={navStyles.logoLink}>
         <img
+          class={logoStyles.logo}
           src={logo.src}
           alt={t.nav.home}
-          width={Math.round((logo.width / logo.height) * 48)}
-          height={48}
+          width={Math.round((logo.width / logo.height) * 64)}
+          height={64}
         />
       </a>
       <p>{t.site.slogan}</p>

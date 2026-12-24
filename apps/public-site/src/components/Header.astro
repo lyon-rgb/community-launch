@@ -1,5 +1,5 @@
 ---
-import { navStyles } from '@community-launch/ui';
+import { logoStyles, navStyles } from '@community-launch/ui';
 import logo from '@/assets/logo.svg';
 import { createI18nContext } from '@/config/i18n';
 import { getSiteNavigation } from '@/config/routes';
@@ -20,9 +20,10 @@ const ariaCurrent = (target: string) =>
   <div class={navStyles.headerInner}>
     <a class={navStyles.logoLink} href={href()}>
       <img
+        class={logoStyles.logo}
         src={logo.src}
-        width={Math.round((logo.width / logo.height) * 24)}
-        height={24}
+        width={Math.round((logo.width / logo.height) * 36)}
+        height={36}
         alt=""
       />
       <span>{t.site.title}</span>

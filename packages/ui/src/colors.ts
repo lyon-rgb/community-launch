@@ -34,6 +34,7 @@ export const siteLightColors = {
   accentHover: palette.brandPurpleDark,
   accentText: palette.white,
   focusRing: palette.focusBlueLight,
+  logoOutline: palette.white,
 } as const;
 
 /** Complete color contract derived from the light theme shape. */
@@ -52,4 +53,5 @@ export const siteDarkColors: ColorTheme = {
   accentHover: palette.brandPurpleLighter,
   accentText: palette.neutral950,
   focusRing: palette.focusBlueDark,
+  logoOutline: palette.white,
 };
