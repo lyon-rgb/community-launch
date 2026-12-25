@@ -1,6 +1,6 @@
 ---
 import { logoStyles, navStyles } from '@community-launch/ui';
-import logo from '@/assets/logo.svg';
+import logo from '@/assets/icons/logo.svg';
 import { createI18nContext } from '@/config/i18n';
 import { getSiteNavigation } from '@/config/routes';
 
@@ -19,8 +19,8 @@ const currentYear = new Date().getFullYear();
           class={logoStyles.logo}
           src={logo.src}
           alt={t.nav.home}
-          width={Math.round((logo.width / logo.height) * 64)}
-          height={64}
+          width={Math.round((logo.width / logo.height) * 128)}
+          height={128}
         />
       </a>
       <p>{t.site.slogan}</p>

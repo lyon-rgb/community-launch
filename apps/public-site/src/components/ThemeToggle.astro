@@ -1,7 +1,7 @@
 ---
 import { themeToggleStyles } from '@community-launch/ui';
-import Moon from '@/assets/moon.svg';
-import Sun from '@/assets/sun.svg';
+import Moon from '@/assets/icons/moon.svg';
+import Sun from '@/assets/icons/sun.svg';
 import { createI18nContext } from '@/config/i18n';
 
 const { t } = createI18nContext(Astro);
@@ -9,11 +9,11 @@ const { t } = createI18nContext(Astro);
 
 <button type="button" class={themeToggleStyles.toggleButton} data-theme-toggle>
   <span class={themeToggleStyles.option} data-theme-label="light">
-    <Moon width={24} height={24} />
+    <Moon width={16} height={16} />
     {t.theme.dark}
   </span>
   <span class={themeToggleStyles.option} data-theme-label="dark">
-    <Sun width={24} height={24} />
+    <Sun width={16} height={16} />
     {t.theme.light}
   </span>
 </button>

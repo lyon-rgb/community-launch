@@ -1,6 +1,7 @@
 ---
 import { logoStyles, navStyles } from '@community-launch/ui';
-import logo from '@/assets/logo.svg';
+import Account from '@/assets/icons/account.svg';
+import logo from '@/assets/icons/logo.svg';
 import { createI18nContext } from '@/config/i18n';
 import { getSiteNavigation } from '@/config/routes';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -51,6 +52,8 @@ const ariaCurrent = (target: string) =>
         <summary class={navStyles.langSummary}>{t.shortLabel}</summary>
         <LanguageSwitcher />
       </details>
+      <!-- TODO Implement real login + register + account button -->
+      <Account />
     </div>
   </div>
 </header>
