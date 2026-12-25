@@ -34,7 +34,7 @@ For the planned tools and infrastructure, see [the tech stack](docs/tech-stack.m
 
 ## Contributing and support
 
-Contribution guidelines and a support process will be added as the project takes shape. Until then, use the repository’s issue tracker to report a problem or propose an idea.
+Contribution guidelines and a support process will be added as the project takes shape. Until then, use the repository's issue tracker to report a problem or propose an idea.
 
 ## Maintainer
 
@@ -42,4 +42,4 @@ Maintained by the Community Launch project owner. Contributors will be acknowled
 
 ## License
 
-See [LICENSE](LICENSE) for the repository’s license.
+See [LICENSE](LICENSE) for the repository's license.

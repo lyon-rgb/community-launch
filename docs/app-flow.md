@@ -11,7 +11,7 @@ People may begin from several routes:
 | Start a community | Create a recurring gathering | Community template and setup flow       |
 | Community host    | Offer a location or support  | Business/community-host tools           |
 
-## Flow 1: Discover a local gathering
+## Flow 1: Explore. Discover a local gathering / place
 
 ### Goal
 
@@ -55,7 +55,7 @@ Help a person find a recurring small gathering that feels practical, accessible,
 
 The person joins, requests to join, or saves a recurring gathering they may reasonably attend.
 
-## Flow 2: Join a recurring group
+## Flow 1.1: Join a recurring group
 
 ### Goal
 
@@ -97,7 +97,7 @@ The confirmation screen must state:
 
 The person understands what they joined, when it meets, and how to attend or change their mind.
 
-## Flow 3: Start a recurring community
+## Flow 2: Create. Start a recurring community
 
 ### Goal
 
@@ -119,6 +119,7 @@ Help a person start a small, practical gathering without needing event-planning 
    - Purpose
    - Location, one of the following:
      - Public location: Show the venue and address on the group page.
+       - This should be able to select a venue from the existing "Third Places" entered into the system already, or enter a new one, or not.
      - General area: Show the neighborhood publicly; share the exact location with approved participants through the app.
    - Intended group size
    - Recurring schedule
@@ -137,7 +138,7 @@ Help a person start a small, practical gathering without needing event-planning 
 - Keep the first format simple
 - Welcome newcomers
 - Restate group agreements
-- Invite participants to share any accommodations they need. Don’t ask for a diagnosis or explanation, and share requests with others only with the participant’s permission.
+- Invite participants to share any accommodations they need. Don't ask for a diagnosis or explanation, and share requests with others only with the participant's permission.
 - End with a clear next meeting date
 - Invite participants to return
 
@@ -145,7 +146,7 @@ Help a person start a small, practical gathering without needing event-planning 
 
 A host has a clear recurring plan and a practical path to invite the first three to six participants.
 
-## Flow 4: Find or add a third place
+## Flow 2.1: Create place. Add a third place
 
 ### Goal
 
@@ -203,7 +204,7 @@ Groups can select or request a suitable space without requiring the host to crea
 
 The goal is to make existing local spaces easier to use for recurring community life.
 
-## Flow 5: Repeat attendance and belonging
+## Flow 3: Repeat attendance and belonging
 
 ### Goal
 
@@ -239,7 +240,7 @@ Responses should be aggregated and de-identified for impact measurement where po
 
 The product can measure repeat participation and voluntary belonging signals without optimizing for time spent in the application.
 
-## Flow 6: Graduate an established group
+## Flow 4: Graduate an established group
 
 ### Goal
 
