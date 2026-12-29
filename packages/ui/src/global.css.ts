@@ -217,3 +217,5 @@ globalStyle('button, [role="button"], [data-surface-elevated]', {
     },
   },
 });
+
+import './print.css';
