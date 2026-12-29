@@ -85,7 +85,7 @@ globalStyle('p', {
   marginTop: 0,
   marginBottom: vars.space[4],
   lineHeight: vars.lineHeight.relaxed,
-  maxWidth: '65ch',
+  maxWidth: '85ch',
 });
 
 globalStyle('a', {
@@ -103,6 +103,34 @@ globalStyle('a:hover', {
 globalStyle('button, input, select, textarea', {
   font: 'inherit',
   color: 'inherit',
+});
+
+globalStyle('main img', {
+  display: 'block',
+  maxWidth: '100%',
+  height: 'auto',
+  borderRadius: vars.radius.lg,
+});
+
+globalStyle('main', {
+  flex: 1,
+  width: '100%',
+  maxWidth: vars.layout.maxWidth,
+  marginInline: 'auto',
+  paddingInline: 'clamp(1rem, 3vw, 2rem)',
+  paddingBlock: vars.space[8],
+});
+
+globalStyle('main ul, main ol', {
+  marginTop: 0,
+  marginBottom: vars.space[16],
+  paddingInlineStart: vars.space[6],
+  lineHeight: vars.lineHeight.relaxed,
+  maxWidth: '85ch',
+});
+
+globalStyle('main li + li', {
+  marginTop: vars.space[2],
 });
 
 // ================ A11y general preferences ================

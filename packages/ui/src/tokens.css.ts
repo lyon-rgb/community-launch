@@ -105,7 +105,7 @@ const sharedScale = {
     full: '9999px',
   },
   layout: {
-    maxWidth: '68rem',
+    maxWidth: '98rem',
   },
 };
 
