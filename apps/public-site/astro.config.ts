@@ -12,7 +12,7 @@ export default defineConfig({
   output: 'static',
   integrations: [mdx(), react()],
   i18n: {
-    locales: ['en', 'es'],
+    locales: ['en', 'es', 'ar', 'zh'],
     defaultLocale: 'en',
     routing: {
       prefixDefaultLocale: false,

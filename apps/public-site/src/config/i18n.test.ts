@@ -21,7 +21,7 @@ describe('createI18nContext', () => {
   it('builds unprefixed paths for default locale (en)', () => {
     const i18n = createI18nContext({
       currentLocale: 'en',
-      url: new URL('https://communitylaunch.org'),
+      url: new URL('https://communitylaunch.net'),
     });
 
     expect(i18n.locale).toBe('en');

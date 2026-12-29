@@ -11,14 +11,14 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const { locale, t, switchLocaleHref } = createI18nContext(Astro);
+const { locale, t, switchLocaleHref, dir } = createI18nContext(Astro);
 
 const siteOrigin = Astro.site ?? Astro.url.origin;
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

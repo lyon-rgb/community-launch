@@ -1,0 +1,37 @@
+{
+  "label": "中文",
+  "shortLabel": "ZH",
+  "site": {
+    "title": "Community Launch",
+    "slogan": "一起开启一个社群。"
+  },
+  "nav": {
+    "ariaPrimary": "主导航",
+    "ariaLanguage": "语言",
+    "home": "首页",
+    "howItWorks": "运作方式",
+    "explore": "探索",
+    "learn": "学习指南",
+    "safety": "社群安全",
+    "openSource": "开源项目 (GitHub)",
+    "start": "发起社群",
+    "resources": "资源",
+    "mission": "我们的使命",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "contact": "联系我们",
+    "skipToContent": "跳至主要内容"
+  },
+  "footer": {
+    "ariaNav": "页脚导航",
+    "ariaLegal": "法律信息",
+    "rights": "版权所有。"
+  },
+  "theme": {
+    "dark": "深色模式",
+    "light": "浅色模式"
+  },
+  "page": {
+    "fallbackNotice": "此页面尚未提供您所选语言的版本——当前显示英文版本。"
+  }
+}

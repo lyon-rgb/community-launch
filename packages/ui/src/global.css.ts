@@ -218,4 +218,34 @@ globalStyle('button, [role="button"], [data-surface-elevated]', {
   },
 });
 
+// ================ i18n adjustments ================
+// Give dense Chinese (CJK) characters extra vertical breathing room
+globalStyle(':lang(zh)', {
+  lineHeight: 1.7,
+  wordBreak: 'normal',
+});
+
+// Do not artificially slant ZH characters
+globalStyle(':lang(zh) em, :lang(zh) i', {
+  fontStyle: 'normal',
+  fontWeight: 600,
+});
+
+// Prevent Arabic ascenders/diacritics from clipping on tight line-heights
+globalStyle(':lang(ar)', {
+  lineHeight: 1.65,
+});
+
+// Appends a directional arrow after any link with `data-arrow`
+globalStyle('a[data-arrow]::after', {
+  content: '" →"',
+  display: 'inline-block',
+  marginInlineStart: '0.25em',
+});
+
+// Automatically points left in Arabic / RTL layouts
+globalStyle('[dir="rtl"] a[data-arrow]::after', {
+  content: '" ←"',
+});
+
 import './print.css';

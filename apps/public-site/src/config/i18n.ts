@@ -1,73 +1,26 @@
 import { getRelativeLocaleUrl, pathHasLocale } from 'astro:i18n';
+import ar from './locales/ar.json';
+import en from './locales/en.json';
+import es from './locales/es.json';
+import zh from './locales/zh.json';
+
+export type LocaleEntry = typeof en;
 
 export const translations = {
-  en: {
-    label: 'English',
-    shortLabel: 'EN',
-    site: {
-      title: 'Community Launch',
-      slogan: "Let's start a community.",
-    },
-    nav: {
-      ariaPrimary: 'Primary navigation',
-      ariaLanguage: 'Language',
-      home: 'Home',
-      howItWorks: 'How it works',
-      start: 'Start a community',
-      resources: 'Resources',
-      mission: 'Mission',
-      privacy: 'Privacy Policy',
-      terms: 'Terms of Service',
-      contact: 'Contact',
-      skipToContent: 'Skip to Main Content',
-    },
-    footer: {
-      ariaNav: 'Footer navigation',
-      ariaLegal: 'Legal',
-      rights: 'All rights reserved.',
-    },
-    theme: {
-      dark: 'Dark mode',
-      light: 'Light mode',
-    },
-  },
-  es: {
-    label: 'Español',
-    shortLabel: 'ES',
-    site: {
-      title: 'Community Launch',
-      slogan: 'Iniciemos una comunidad.',
-    },
-    nav: {
-      ariaPrimary: 'Navegación principal',
-      ariaLanguage: 'Idioma',
-      home: 'Inicio',
-      howItWorks: 'Cómo funciona',
-      start: 'Iniciar una comunidad',
-      resources: 'Recursos',
-      mission: 'Misión',
-      privacy: 'Política de privacidad',
-      terms: 'Términos de servicio',
-      contact: 'Contacto',
-      skipToContent: 'Skip to Main Content',
-    },
-    footer: {
-      ariaNav: 'Navegación del pie de página',
-      ariaLegal: 'Aviso legal',
-      rights: 'Todos los derechos reservados.',
-    },
-    theme: {
-      dark: 'Modo oscuro',
-      light: 'Modo claro',
-    },
-  },
-} as const;
+  en,
+  es,
+  ar,
+  zh,
+} satisfies Record<string, LocaleEntry>;
 
 export type Locale = keyof typeof translations;
-export type LocaleEntry = (typeof translations)[Locale];
 
 export const defaultLocale: Locale = 'en';
 export const allLocales = Object.keys(translations) as Locale[];
+
+export const isRtlLocale = (locale: Locale): boolean => locale === 'ar';
+export const getDirection = (locale: Locale): 'rtl' | 'ltr' =>
+  isRtlLocale(locale) ? 'rtl' : 'ltr';
 
 /**
  * Narrows a raw locale string (such as `Astro.currentLocale`) to a supported `Locale` key.
@@ -81,7 +34,7 @@ export const resolveLocale = (raw: string | undefined): Locale =>
 /**
  * This provides the OTHER languages than the one selected.
  * Used for showing the other language options in a dropdown.
- * */
+ */
 export const languageOptions = (locale: Locale): Array<[Locale, LocaleEntry]> =>
   (Object.entries(translations) as Array<[Locale, LocaleEntry]>).filter(
     ([candidateLocale]) => candidateLocale !== locale,
@@ -107,8 +60,10 @@ export const localeStaticPaths = () =>
   }));
 
 export type I18nContext = {
-  /** Active, validated locale key (e.g. `"en"` or `"es"`). */
+  /** Active, validated locale key (e.g. `"en"`, `"es"`, `"ar"`, or `"zh"`). */
   locale: Locale;
+  /** Document text direction (`"rtl"` for Arabic, `"ltr"` otherwise). */
+  dir: 'rtl' | 'ltr';
   /** Translation dictionary for the active locale. */
   t: LocaleEntry;
   /** Builds a localized URL for another page in the active locale (e.g. `href("mission")` -> `"/es/mission/"`). */
@@ -123,10 +78,14 @@ export type I18nContext = {
  * Builds localized strings and URL helpers for an Astro component or page request.
  *
  * @param astro - Subset of the `Astro` global (`currentLocale` and `url`) for the active request.
- * @returns An {@link I18nContext} with the active locale, translation map, URL builders, and alternates.
+ * @returns An {@link I18nContext} with the active locale, direction, translation map, URL builders, and alternates.
  */
-export function createI18nContext(astro: { currentLocale?: string; url: URL }) {
+export function createI18nContext(astro: {
+  currentLocale?: string;
+  url: URL;
+}): I18nContext {
   const locale = resolveLocale(astro.currentLocale);
+  const dir = getDirection(locale);
   const t = translations[locale];
 
   // Split pathname into non-empty segments (e.g. "/es/mission/" -> ["es", "mission"])
@@ -142,6 +101,7 @@ export function createI18nContext(astro: { currentLocale?: string; url: URL }) {
 
   return {
     locale,
+    dir,
     t,
     href,
     switchLocaleHref,
