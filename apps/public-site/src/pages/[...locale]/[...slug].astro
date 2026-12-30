@@ -1,25 +1,28 @@
 ---
 import { render } from 'astro:content';
-import { Callout } from '@/components/ui';
 import { getPageStaticPaths } from '@/config/content';
-import { createI18nContext } from '@/config/i18n';
+import { createI18nContext, type LocaleEntry } from '@/config/i18n';
 import SiteLayout from '@/layouts/SiteLayout.astro';
 
 // Required in SSG mode so Astro pre-renders every published locale/slug URL at build time
 export const getStaticPaths = getPageStaticPaths;
 
 // https://docs.astro.build/en/guides/content-collections/
-const { entry, isFallback } = Astro.props;
+const { entry } = Astro.props;
+
+// `createI18nContext` resolves the active locale from `Astro.currentLocale` and returns
+// `t` (the full, strongly typed translation object for that language).
 const { t } = createI18nContext(Astro);
+
+// Compile the shared `.mdx` file into a render-able Astro component.
 const { Content } = await render(entry);
+
+// Look up this page's localized `<title>` and `<meta name="description">` from `t.pages`
+// using the MDX filename (`entry.id`, such as `'home'` or `'mission'`).
+const pageMeta = t.pages[entry.id as keyof LocaleEntry['pages']];
 ---
 
-<SiteLayout title={entry.data.title} description={entry.data.summary}>
-  {isFallback && <Callout spacing="section">{t.page.fallbackNotice}</Callout>}
-  <div
-    lang={isFallback ? 'en' : undefined}
-    dir={isFallback ? 'ltr' : undefined}
-  >
-    <Content />
-  </div>
+<SiteLayout title={pageMeta.title} description={pageMeta.summary}>
+  {/* Pass `t` into the MDX file so it can read `props.t.pages.home.*` */}
+  <Content t={t} />
 </SiteLayout>

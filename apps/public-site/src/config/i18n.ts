@@ -1,8 +1,8 @@
 import { getRelativeLocaleUrl, pathHasLocale } from 'astro:i18n';
-import ar from './locales/ar.json';
-import en from './locales/en.json';
-import es from './locales/es.json';
-import zh from './locales/zh.json';
+import ar from './locales/ar/index';
+import en from './locales/en/index';
+import es from './locales/es/index';
+import zh from './locales/zh/index';
 
 export type LocaleEntry = typeof en;
 

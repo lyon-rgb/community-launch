@@ -9,12 +9,7 @@
     "**/pnpm-lock.yaml",
     "**/*.svg",
     "todo.md",
-    "apps/public-site/src/config/locales/ar.json",
-    "apps/public-site/src/config/locales/es.json",
-    "apps/public-site/src/config/locales/zh.json",
-    "apps/public-site/src/content/pages/ar/**",
-    "apps/public-site/src/content/pages/es/**",
-    "apps/public-site/src/content/pages/zh/**"
+    "**/src/config/locales/{ar,es,zh}/**"
   ],
   "words": [
     "astro",
