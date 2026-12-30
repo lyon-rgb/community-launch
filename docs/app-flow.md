@@ -273,3 +273,17 @@ A group may be ready to graduate when it has:
 ### Success condition
 
 The platform has helped form a durable local group that can continue with or without centralized dependency.
+
+## Transactional Email Triggers (Amazon SES)
+
+Automated app emails are sent via **Amazon SES** from a dedicated subdomain (`notifications.communitylaunch.app`) to protect sender reputation on the primary human inbox (`hello@communitylaunch.app`).
+
+To respect attention and avoid engagement spam, the app sends **only five high-signal transactional triggers**—no marketing newsletters, weekly digests, or re-engagement nudges:
+
+| Trigger                                                 | Sender                                        | Purpose & When It Fires                                                                                                                                                           |
+| :------------------------------------------------------ | :-------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Account & Passwordless Login**                     | `login@notifications.communitylaunch.app`     | Delivers a one-time magic link or 6-digit verification code when a user signs up or logs in.                                                                                      |
+| **2. Proposal Reached Threshold (`Proposal → Active`)** | `updates@notifications.communitylaunch.app`   | Notifies all pledged participants the moment a gathering reaches its minimum threshold (e.g., 3–6 neighbors) and confirms the first date, time, and third-place venue.            |
+| **3. First Gathering Reminder**                         | `reminders@notifications.communitylaunch.app` | Sends a single reminder 24 hours before the first confirmed gathering with the exact meeting spot, time, and each participant's pledged item/role.                                |
+| **4. Schedule, Venue, or Status Change**                | `updates@notifications.communitylaunch.app`   | Alerts pledged members immediately if a host updates the meeting place (e.g., rain backup), changes the time, or cancels an upcoming gathering.                                   |
+| **5. Graduation Prompt**                                | `updates@notifications.communitylaunch.app`   | Sent once after a group completes 3–4 recurring gatherings, linking to `/resources/graduation/` so members can transition to a group text, Signal, or shared calendar when ready. |

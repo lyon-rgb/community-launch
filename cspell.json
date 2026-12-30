@@ -15,17 +15,22 @@
     "astro",
     "astrojs",
     "biomejs",
+    "communitylaunch",
     "Dexie",
     "esbuild",
     "frontmatter",
     "geospatial",
+    "hostnames",
     "hreflang",
+    "icloud",
     "ioby",
     "kickstarter",
     "lyon",
     "mobilizon",
+    "nameserver",
     "nextcloud",
     "paraglide",
+    "passwordless",
     "satteri",
     "spacehive",
     "syncpack",
@@ -33,6 +38,8 @@
     "viewports",
     "vitest",
     "waitlisted",
-    "wcag"
+    "wayfinding",
+    "wcag",
+    "whois"
   ]
 }
