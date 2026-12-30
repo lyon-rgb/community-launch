@@ -27,6 +27,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <title>{title} | {t.site.title}</title>
+    {description && <meta property="og:description" content={description} />}
 
     {/* Render the SEO summary snippet only when the page provides a `description` prop */}
     {description && <meta name="description" content={description} />}
@@ -70,6 +71,13 @@ const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
         saved || (systemDark ? 'dark' : 'light');
     })();
     </script>
+    {/* Open Graph / Social Link Previews */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.site.title} />
+    <meta property="og:title" content={`${title} | ${t.site.title}`} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <a href="#main-content" class={navStyles.skipLink}>{t.nav.skipToContent}</a>
