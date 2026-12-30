@@ -6,7 +6,7 @@ describe('getSiteNavigation', () => {
   it('builds unprefixed primary and legal links for English', () => {
     const i18n = createI18nContext({
       currentLocale: 'en',
-      url: new URL('https://communitylaunch.org'),
+      url: new URL('https://communitylaunch.app'),
     });
 
     const { primaryNav, legalNav } = getSiteNavigation(i18n);
@@ -14,7 +14,7 @@ describe('getSiteNavigation', () => {
     expect(primaryNav.map((item) => item.href)).toEqual([
       `/${ROUTES.howItWorks}/`,
       `/${ROUTES.start}/`,
-      `/${ROUTES.resources}/`,
+      `/${ROUTES.learn}/`,
       `/${ROUTES.mission}/`,
     ]);
 
@@ -28,7 +28,7 @@ describe('getSiteNavigation', () => {
   it('builds /es/ prefixed primary and legal links with Spanish labels', () => {
     const i18n = createI18nContext({
       currentLocale: 'es',
-      url: new URL('https://communitylaunch.org'),
+      url: new URL('https://communitylaunch.app'),
     });
 
     const { primaryNav, legalNav } = getSiteNavigation(i18n);

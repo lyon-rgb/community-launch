@@ -6,7 +6,7 @@ import { getSiteNavigation } from '@/config/routes';
 
 const i18n = createI18nContext(Astro);
 const { t, href } = i18n;
-const { primaryNav, legalNav } = getSiteNavigation(i18n);
+const { footerNav, legalNav } = getSiteNavigation(i18n);
 const currentYear = new Date().getFullYear();
 ---
 
@@ -29,7 +29,7 @@ const currentYear = new Date().getFullYear();
     {/* Primary site links mirroring the header */}
     <nav aria-label={t.footer.ariaNav}>
       <ul class={navStyles.footerList}>
-        {primaryNav.map((link) => (
+        {footerNav.map((link) => (
           <li>
             <a href={link.href} class={navStyles.navLink}>
               {link.label}
