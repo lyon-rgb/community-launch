@@ -1,0 +1,15 @@
+---
+import { createI18nContext } from '@/config/i18n';
+
+interface Props {
+  /** Route slug from `ROUTES` (e.g., `ROUTES.mission`). */
+  to: string;
+  /** Visible, screen-reader-accessible link text. */
+  label: string;
+}
+
+const { to, label } = Astro.props;
+const { href } = createI18nContext(Astro);
+---
+
+<a href={href(to)} data-arrow>{label}</a>

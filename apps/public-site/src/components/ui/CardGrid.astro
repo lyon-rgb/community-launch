@@ -1,0 +1,20 @@
+---
+import { gridStyles, layoutStyles } from '@community-launch/ui';
+
+interface Props {
+  /** Number of equal-width columns on desktop viewports (`2` or `3`). Collapses to 1 column on mobile. Defaults to `2`. */
+  cols?: 2 | 3;
+  /** Bottom margin spacing applied below the grid container. Defaults to `'section'`. */
+  spacing?: 'none' | 'section' | 'sectionLarge';
+  /** Optional scoped CSS class name(s) appended to the grid container for page-specific overrides. */
+  class?: string;
+}
+
+const { cols = 2, spacing = 'section', class: className } = Astro.props;
+const gridClass = cols === 3 ? gridStyles.threeCol : gridStyles.twoCol;
+const spaceClass = spacing === 'none' ? undefined : layoutStyles[spacing];
+---
+
+<div class:list={[gridClass, spaceClass, className]}>
+  <slot />
+</div>

@@ -1,0 +1,17 @@
+---
+import { cardStyles } from '@community-launch/ui';
+
+interface Props {
+  /** Prominent metric or headline value displayed at the top of the card (e.g., `'~50 hrs'`, `'3–6 people'`). */
+  value: string;
+  /** Optional scoped CSS class name(s) appended to the stat card container. */
+  class?: string;
+}
+
+const { value, class: className } = Astro.props;
+---
+
+<div class:list={[cardStyles.stat, className]}>
+  <span class={cardStyles.statValue}>{value}</span>
+  <slot />
+</div>

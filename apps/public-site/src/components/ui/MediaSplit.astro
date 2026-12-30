@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import { layoutStyles } from '@community-launch/ui';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** Local image asset imported from `src/assets/` displayed alongside the slotted prose. */
+  img: ImageMetadata;
+  /** Descriptive alt text explaining the image content for screen readers. */
+  alt: string;
+  /** Flips the desktop column order so the image appears on the right instead of the left. Defaults to `false`. */
+  reverse?: boolean;
+  /** Loads the image eagerly (`loading="eager"`) instead of lazy-loading when placed above the fold. */
+  eager?: boolean;
+  /** Optional scoped CSS class name(s) appended to the split section wrapper. */
+  class?: string;
+}
+
+const {
+  img,
+  alt,
+  reverse = false,
+  eager = false,
+  class: className,
+} = Astro.props;
+
+const splitWidths = [400, 800];
+---
+
+<section
+  class:list={[
+    layoutStyles.split,
+    reverse && layoutStyles.splitReverse,
+    className,
+  ]}
+>
+  <div>
+    <Image
+      class={layoutStyles.splitMedia}
+      src={img}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      layout="constrained"
+      widths={splitWidths}
+      sizes="(max-width: 850px) 100vw, 640px"
+    />
+  </div>
+  <div>
+    <slot />
+  </div>
+</section>

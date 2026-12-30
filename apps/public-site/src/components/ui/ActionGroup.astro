@@ -1,0 +1,36 @@
+---
+import { buttonStyles } from '@community-launch/ui';
+
+export interface Action {
+  /** Visible button text rendered inside the anchor link. */
+  label: string;
+  /** Destination URL or localized route path. */
+  href: string;
+  /** Visual button style derived from `@community-launch/ui` button variants. Defaults to `'primary'`. */
+  variant?: keyof typeof buttonStyles.variant;
+}
+
+interface Props {
+  /** Ordered list of button actions rendered side-by-side (wrapping cleanly on narrow screens). */
+  actions: Action[];
+  /** Optional scoped CSS class name(s) appended to the action group container. */
+  class?: string;
+}
+
+const { actions, class: className } = Astro.props;
+---
+
+<div class:list={[buttonStyles.group, className]}>
+  {actions.map(({ label, href, variant = 'primary' }) => (
+    <a
+      href={href}
+      class:list={[
+        buttonStyles.base,
+        buttonStyles.variant[variant],
+        buttonStyles.size.md,
+      ]}
+    >
+      {label}
+    </a>
+  ))}
+</div>

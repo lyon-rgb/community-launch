@@ -1,0 +1,20 @@
+---
+import { calloutStyles, cardStyles, layoutStyles } from '@community-launch/ui';
+
+interface Props {
+  /** Optional circular step number rendered inline beside the callout's heading (e.g., `1`, `2`, `3`). */
+  step?: number;
+  /** Bottom margin spacing applied below the callout block. Defaults to `'sectionLarge'`. */
+  spacing?: 'none' | 'section' | 'sectionLarge';
+  /** Optional scoped CSS class name(s) appended to the callout container for page-specific overrides. */
+  class?: string;
+}
+
+const { step, spacing = 'sectionLarge', class: className } = Astro.props;
+const spaceClass = spacing === 'none' ? undefined : layoutStyles[spacing];
+---
+
+<div class:list={[calloutStyles.base, spaceClass, className]}>
+  {step !== undefined && <span class={cardStyles.stepBadge}>{step}</span>}
+  <slot />
+</div>
