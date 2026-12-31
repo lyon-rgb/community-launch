@@ -19,7 +19,7 @@
   },
   "license": "MIT",
   "lint-staged": {
-    "**/*.{js,jsx,ts,tsx,astro,css,json,md}": [
+    "**/*.{ts,tsx,astro,css,json,md,mdx}": [
       "biome check --no-errors-on-unmatched",
       "cspell --no-progress --no-must-find-files"
     ]
@@ -40,6 +40,6 @@
     "test": "pnpm -r --if-present test run",
     "tidy": "pnpm deps:format && biome check --write .",
     "typecheck": "pnpm -r --if-present typecheck",
-    "verify": "pnpm deps:formatCheck && biome check . && pnpm typecheck && pnpm spellcheck"
+    "verify": "pnpm deps:formatCheck && biome check . && pnpm typecheck && pnpm -r --if-present test run && pnpm spellcheck"
   }
 }
