@@ -1,0 +1,15 @@
+---
+import { marked } from 'marked';
+
+interface Props {
+  /** Complete translated Markdown string (`**bold**`, `` `code` ``, `[label](url)`). */
+  text: string;
+  /** Render inline (`parseInline`) instead of wrapping in a `<p>` tag (`parse`). */
+  inline?: boolean;
+}
+
+const { text, inline = false } = Astro.props;
+const html = inline ? await marked.parseInline(text) : await marked.parse(text);
+---
+
+<Fragment set:html={html} />

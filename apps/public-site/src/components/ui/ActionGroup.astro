@@ -1,14 +1,25 @@
 ---
 import { buttonStyles } from '@community-launch/ui';
+import { createI18nContext } from '@/config/i18n';
+import type { RouteSlug } from '@/config/routes';
 
-export interface Action {
+export type Action = {
   /** Visible button text rendered inside the anchor link. */
   label: string;
-  /** Destination URL or localized route path. */
-  href: string;
   /** Visual button style derived from `@community-launch/ui` button variants. Defaults to `'primary'`. */
   variant?: keyof typeof buttonStyles.variant;
-}
+} & (
+  | {
+      /** Internal route slug from `ROUTES` (e.g., `ROUTES.explore`), automatically localized to the active language. */
+      to: RouteSlug;
+      href?: never;
+    }
+  | {
+      /** Full external URL (e.g., from `EXTERNAL_LINKS`). */
+      href: string;
+      to?: never;
+    }
+);
 
 interface Props {
   /** Ordered list of button actions rendered side-by-side (wrapping cleanly on narrow screens). */
@@ -18,12 +29,13 @@ interface Props {
 }
 
 const { actions, class: className } = Astro.props;
+const { href: localizeHref } = createI18nContext(Astro);
 ---
 
 <div class:list={[buttonStyles.group, className]}>
-  {actions.map(({ label, href, variant = 'primary' }) => (
+  {actions.map(({ label, to, href, variant = 'primary' }) => (
     <a
-      href={href}
+      href={to !== undefined ? localizeHref(to) : href}
       class:list={[
         buttonStyles.base,
         buttonStyles.variant[variant],

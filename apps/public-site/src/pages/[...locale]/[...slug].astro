@@ -23,6 +23,6 @@ const pageMeta = t.pages[entry.id as keyof LocaleEntry['pages']];
 ---
 
 <SiteLayout title={pageMeta.title} description={pageMeta.summary}>
-  {/* Pass `t` into the MDX file so it can read `props.t.pages.home.*` */}
-  <Content t={t} />
+  {/* Pass `t` into the MDX file so it can read `props.t.site.*` */}
+  <Content t={t} page={pageMeta} />
 </SiteLayout>

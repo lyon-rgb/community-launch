@@ -13,7 +13,7 @@ import { z } from 'astro/zod';
  * @see https://docs.astro.build/en/recipes/i18n/#use-collections-for-translated-content
  */
 const pages = defineCollection({
-  loader: glob({ pattern: '*.{md,mdx}', base: './src/content/pages' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
   schema: z.object({
     // Controls whether Astro pre-renders this page into the production build.
     status: z.enum(['draft', 'published']).default('draft'),
