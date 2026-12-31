@@ -1,0 +1,106 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { ROUTES } from '@/config/routes';
+import {
+  ActionGroup,
+  ArrowLink,
+  Callout,
+  CardGrid,
+  Md,
+  StepCard,
+} from '@/components/ui';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<p>{props.page.header.lead1}</p>
+
+<p>{props.page.header.lead2}</p>
+
+</header>
+
+<Callout spacing="section">
+
+<Md text={props.page.calloutTop} />
+
+</Callout>
+
+## {props.page.options.heading}
+
+<CardGrid cols={2}>
+<StepCard>
+
+### {props.page.options.cards[0].title}
+
+<p><strong>{props.page.options.tryLabel}</strong> <ArrowLink to={ROUTES.library} label={props.page.options.cards[0].libraryLinkLabel} /></p>
+
+<p>{props.page.options.cards[0].body}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.options.cards[1].title}
+
+<Md text={props.page.options.cards[1].tryLine} />
+
+<p>{props.page.options.cards[1].body}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.options.cards[2].title}
+
+<Md text={props.page.options.cards[2].tryLine} />
+
+<p>{props.page.options.cards[2].body}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.options.cards[3].title}
+
+<Md text={props.page.options.cards[3].tryLine} />
+
+<p>{props.page.options.cards[3].body}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.options.cards[4].title}
+
+<Md text={props.page.options.cards[4].tryLine} />
+
+<Md text={props.page.options.cards[4].body} />
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.options.cards[5].title}
+
+<Md text={props.page.options.cards[5].tryLine} />
+
+<p>{props.page.options.cards[5].body}</p>
+
+</StepCard>
+</CardGrid>
+
+<Callout spacing="sectionLarge">
+
+<Md text={props.page.calloutBottom} />
+
+</Callout>
+
+<ActionGroup
+  actions={[
+    { label: props.page.actions.primaryCta, to: ROUTES.explore, variant: 'primary' },
+    { label: props.page.actions.secondaryCta, to: ROUTES.learn, variant: 'secondary' },
+  ]}
+/>

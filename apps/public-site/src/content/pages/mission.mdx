@@ -1,0 +1,113 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { ROUTES } from '@/config/routes';
+import {
+  ActionGroup,
+  Callout,
+  CardGrid,
+  Md,
+  MediaSplit,
+  StatCard,
+  StepCard,
+} from '@/components/ui';
+import planningImg from '@/assets/photos/people-planning-sticky-notes.jpg';
+import picnicImg from '@/assets/photos/picnic.jpg';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<Md text={props.page.header.lead} />
+
+<p>{props.page.header.body}</p>
+
+</header>
+
+<CardGrid cols={3} spacing="sectionLarge">
+<StatCard value={props.page.stats[0].value}>
+
+<p>{props.page.stats[0].body}</p>
+
+</StatCard>
+
+<StatCard value={props.page.stats[1].value}>
+
+<p>{props.page.stats[1].body}</p>
+
+</StatCard>
+
+<StatCard value={props.page.stats[2].value}>
+
+<p>{props.page.stats[2].body}</p>
+
+</StatCard>
+</CardGrid>
+
+<MediaSplit
+  img={planningImg}
+  alt={props.page.crowdfunding.imageAlt}
+  eager
+>
+
+## {props.page.crowdfunding.heading}
+
+<p>{props.page.crowdfunding.body1}</p>
+
+<p>{props.page.crowdfunding.body2}</p>
+
+</MediaSplit>
+
+<MediaSplit
+  img={picnicImg}
+  alt={props.page.neighborhood.imageAlt}
+  reverse
+>
+
+## {props.page.neighborhood.heading}
+
+<p>{props.page.neighborhood.body1}</p>
+
+<p>{props.page.neighborhood.body2}</p>
+
+</MediaSplit>
+
+## {props.page.howWeWork.heading}
+
+<CardGrid cols={2}>
+<StepCard>
+
+### {props.page.howWeWork.gathering.title}
+
+- {props.page.howWeWork.gathering.items[0]}
+- {props.page.howWeWork.gathering.items[1]}
+- {props.page.howWeWork.gathering.items[2]}
+- {props.page.howWeWork.gathering.items[3]}
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.howWeWork.technology.title}
+
+- {props.page.howWeWork.technology.items[0]}
+- {props.page.howWeWork.technology.items[1]}
+- {props.page.howWeWork.technology.items[2]}
+- {props.page.howWeWork.technology.items[3]}
+
+</StepCard>
+</CardGrid>
+
+<Callout spacing="sectionLarge">
+
+<Md text={props.page.callout} />
+
+</Callout>
+
+<ActionGroup
+  actions={[
+    { label: props.page.actions.primaryCta, to: ROUTES.explore, variant: 'primary' },
+    { label: props.page.actions.secondaryCta, to: ROUTES.howItWorks, variant: 'secondary' },
+  ]}
+/>

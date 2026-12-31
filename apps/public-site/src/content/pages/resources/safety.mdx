@@ -1,0 +1,92 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { ROUTES } from '@/config/routes';
+import { ActionGroup, Callout, CardGrid, Md, StepCard } from '@/components/ui';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<p>{props.page.header.lead}</p>
+
+</header>
+
+<CardGrid cols={2}>
+<StepCard>
+
+## {props.page.everyone.title}
+
+- {props.page.everyone.items[0]}
+- {props.page.everyone.items[1]}
+- {props.page.everyone.items[2]}
+- {props.page.everyone.items[3]}
+- {props.page.everyone.items[4]}
+- {props.page.everyone.items[5]}
+
+</StepCard>
+
+<StepCard>
+
+## {props.page.hosts.title}
+
+- {props.page.hosts.items[0]}
+- {props.page.hosts.items[1]}
+- {props.page.hosts.items[2]}
+- {props.page.hosts.items[3]}
+- {props.page.hosts.items[4]}
+- {props.page.hosts.items[5]}
+- {props.page.hosts.items[6]}
+
+</StepCard>
+</CardGrid>
+
+<Callout spacing="section">
+
+<Md text={props.page.callout} />
+
+</Callout>
+
+## {props.page.problem.heading}
+
+<CardGrid cols={2} spacing="sectionLarge">
+<StepCard step={1}>
+
+### {props.page.problem.steps[0].title}
+
+<p>{props.page.problem.steps[0].body}</p>
+
+</StepCard>
+
+<StepCard step={2}>
+
+### {props.page.problem.steps[1].title}
+
+<p>{props.page.problem.steps[1].body}</p>
+
+</StepCard>
+
+<StepCard step={3}>
+
+### {props.page.problem.steps[2].title}
+
+<p>{props.page.problem.steps[2].body}</p>
+
+</StepCard>
+
+<StepCard step={4}>
+
+### {props.page.problem.steps[3].title}
+
+<p>{props.page.problem.steps[3].body}</p>
+
+</StepCard>
+</CardGrid>
+
+<ActionGroup
+  actions={[
+    { label: props.page.actions.primaryCta, to: ROUTES.learn, variant: 'primary' },
+    { label: props.page.actions.secondaryCta, to: ROUTES.start, variant: 'secondary' },
+  ]}
+/>

@@ -30,8 +30,7 @@ export const home = {
     ],
   },
   callout: {
-    title: '¿Por qué reunirse con regularidad?',
-    body: 'Conocer a las personas lleva tiempo. Un encuentro recurrente ofrece una razón sencilla y sin presión para volver a verse, sin necesidad de organizar un gran evento cada vez.',
+    body: '**¿Por qué reunirse con regularidad?** Conocer a las personas lleva tiempo. Un encuentro recurrente ofrece una razón sencilla y sin presión para volver a verse, sin necesidad de organizar un gran evento cada vez.',
     howItWorksLabel: 'Leer la guía completa de Cómo funciona',
     missionLabel: 'Leer nuestra Misión',
   },

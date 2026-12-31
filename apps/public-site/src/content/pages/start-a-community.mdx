@@ -1,0 +1,179 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { ROUTES } from '@/config/routes';
+import {
+  ActionGroup,
+  ArrowLink,
+  Callout,
+  CardGrid,
+  FeatureCard,
+  Md,
+  StepCard,
+} from '@/components/ui';
+import communityGardenImg from '@/assets/photos/community-garden.jpg';
+import craftingImg from '@/assets/photos/crafting-party.jpg';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<p>{props.page.header.lead}</p>
+
+</header>
+
+<Callout spacing="section">
+
+<Md text={props.page.calloutTop} />
+
+</Callout>
+
+## {props.page.firstGathering.heading}
+
+<Md text={props.page.firstGathering.intro} />
+
+<CardGrid cols={2}>
+<StepCard step={1}>
+
+### {props.page.firstGathering.steps[0].title}
+
+<p>{props.page.firstGathering.steps[0].body}</p>
+
+</StepCard>
+
+<StepCard step={2}>
+
+### {props.page.firstGathering.steps[1].title}
+
+<p>{props.page.firstGathering.steps[1].body}</p>
+
+</StepCard>
+
+<StepCard step={3}>
+
+### {props.page.firstGathering.steps[2].title}
+
+<p>{props.page.firstGathering.steps[2].body}</p>
+
+</StepCard>
+
+<StepCard step={4}>
+
+### {props.page.firstGathering.steps[3].title}
+
+<p>{props.page.firstGathering.steps[3].body}</p>
+
+</StepCard>
+</CardGrid>
+
+## {props.page.rhythm.heading}
+
+<CardGrid cols={2}>
+<FeatureCard
+  img={communityGardenImg}
+  alt={props.page.rhythm.cards[0].imageAlt}
+>
+
+### {props.page.rhythm.cards[0].title}
+
+<p>{props.page.rhythm.cards[0].body1}</p>
+
+<p>{props.page.rhythm.cards[0].body2}</p>
+
+- {props.page.rhythm.cards[0].examples[0]}
+- {props.page.rhythm.cards[0].examples[1]}
+- {props.page.rhythm.cards[0].examples[2]}
+
+</FeatureCard>
+
+<FeatureCard
+  img={craftingImg}
+  alt={props.page.rhythm.cards[1].imageAlt}
+>
+
+### {props.page.rhythm.cards[1].title}
+
+<p>{props.page.rhythm.cards[1].body1}</p>
+
+<p>{props.page.rhythm.cards[1].body2}</p>
+
+</FeatureCard>
+</CardGrid>
+
+## {props.page.venueAndRules.heading}
+
+<p>{props.page.venueAndRules.intro}</p>
+
+<CardGrid cols={2}>
+<StepCard>
+
+### {props.page.venueAndRules.venue.title}
+
+- <Md inline text={props.page.venueAndRules.venue.items[0]} />
+- <Md inline text={props.page.venueAndRules.venue.items[1]} />
+- <Md inline text={props.page.venueAndRules.venue.items[2]} />
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.venueAndRules.conduct.title}
+
+- <Md inline text={props.page.venueAndRules.conduct.items[0]} />
+- <Md inline text={props.page.venueAndRules.conduct.items[1]} />
+- <Md inline text={props.page.venueAndRules.conduct.items[2]} />
+
+<ArrowLink to={ROUTES.safety} label={props.page.venueAndRules.conduct.safetyLinkLabel} />
+
+</StepCard>
+</CardGrid>
+
+## {props.page.starterIdeas.heading}
+
+<p>{props.page.starterIdeas.intro}</p>
+
+<CardGrid cols={3}>
+<StepCard>
+
+### {props.page.starterIdeas.cards[0].title}
+
+- <Md inline text={props.page.starterIdeas.cards[0].where} />
+- <Md inline text={props.page.starterIdeas.cards[0].when} />
+- <Md inline text={props.page.starterIdeas.cards[0].goal} />
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.starterIdeas.cards[1].title}
+
+- <Md inline text={props.page.starterIdeas.cards[1].where} />
+- <Md inline text={props.page.starterIdeas.cards[1].when} />
+- <Md inline text={props.page.starterIdeas.cards[1].goal} />
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.starterIdeas.cards[2].title}
+
+- <Md inline text={props.page.starterIdeas.cards[2].where} />
+- <Md inline text={props.page.starterIdeas.cards[2].when} />
+- <Md inline text={props.page.starterIdeas.cards[2].goal} />
+
+</StepCard>
+</CardGrid>
+
+<Callout spacing="sectionLarge">
+
+<Md text={props.page.calloutBottom.body} /> <ArrowLink to={ROUTES.library} label={props.page.calloutBottom.libraryLinkLabel} />
+
+</Callout>
+
+<ActionGroup
+  actions={[
+    { label: props.page.actions.primaryCta, to: ROUTES.newCommunity, variant: 'primary' },
+    { label: props.page.actions.secondaryCta, to: ROUTES.explore, variant: 'secondary' },
+  ]}
+/>

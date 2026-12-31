@@ -33,8 +33,7 @@ export const home = {
     ],
   },
   callout: {
-    title: 'Why meet regularly?',
-    body: 'Getting to know people takes time. A recurring gathering gives people a simple, low-pressure reason to see one another again—without needing to plan a big event every time.',
+    body: '**Why meet regularly?** Getting to know people takes time. A recurring gathering gives people a simple, low-pressure reason to see one another again—without needing to plan a big event every time.',
     howItWorksLabel: 'Read the full How It Works guide',
     missionLabel: 'Read our Mission',
   },

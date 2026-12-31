@@ -1,0 +1,128 @@
+---
+status: published
+---
+import { Image } from 'astro:assets';
+import { layoutStyles } from '@community-launch/ui';
+import { ROUTES } from '@/config/routes';
+import {
+  ActionGroup,
+  ArrowLink,
+  Callout,
+  CardGrid,
+  FeatureCard,
+  Md,
+  StepCard,
+} from '@/components/ui';
+import heroImg from '@/assets/photos/people-table-coffee-wide.jpeg';
+import mapImg from '@/assets/photos/map-pins.jpg';
+import libraryImg from '@/assets/photos/library-studying.jpg';
+import walkingImg from '@/assets/photos/walking-club-backs.jpg';
+import * as styles from './styles/home.css';
+
+<section class={styles.heroGrid}>
+<div>
+
+# {props.page.hero.heading}
+
+<p>{props.page.hero.lead}</p>
+
+**{props.t.site.title}** {props.page.hero.body}
+
+<p>{props.page.hero.thirdPlaces}</p>
+
+<ActionGroup
+  class={styles.heroActions}
+  actions={[
+    { label: props.page.hero.primaryCta, to: ROUTES.explore, variant: 'primary' },
+    { label: props.page.hero.secondaryCta, to: ROUTES.start, variant: 'secondary' },
+  ]}
+/>
+
+</div>
+
+<div>
+<Image
+  class={styles.heroImage}
+  src={heroImg}
+  alt={props.page.hero.imageAlt}
+  loading="eager"
+  fetchpriority="high"
+  layout="constrained"
+  widths={[360, 720, 1440]}
+  sizes="(max-width: 720px) 100vw, 720px"
+/>
+</div>
+</section>
+
+## {props.page.howItWorks.heading}
+
+<CardGrid cols={3} class={layoutStyles.sectionTop}>
+<StepCard step={1}>
+
+### {props.page.howItWorks.steps[0].title}
+
+<p>{props.page.howItWorks.steps[0].body}</p>
+
+</StepCard>
+
+<StepCard step={2}>
+
+### {props.page.howItWorks.steps[1].title}
+
+<p>{props.page.howItWorks.steps[1].body}</p>
+
+</StepCard>
+
+<StepCard step={3}>
+
+### {props.page.howItWorks.steps[2].title}
+
+<p>{props.page.howItWorks.steps[2].body}</p>
+
+</StepCard>
+</CardGrid>
+
+<Callout>
+
+<Md text={props.page.callout.body} />
+
+<div class={layoutStyles.linkRow}>
+  <ArrowLink to={ROUTES.howItWorks} label={props.page.callout.howItWorksLabel} />
+  <ArrowLink to={ROUTES.mission} label={props.page.callout.missionLabel} />
+</div>
+
+</Callout>
+
+## {props.page.possibilities.heading}
+
+<CardGrid cols={3} spacing="none" class={layoutStyles.sectionTop}>
+<FeatureCard img={mapImg} alt={props.page.possibilities.cards[0].imageAlt}>
+
+### {props.page.possibilities.cards[0].title}
+
+<p>{props.page.possibilities.cards[0].body}</p>
+
+<ArrowLink to={ROUTES.explore} label={props.page.possibilities.cards[0].ctaLabel} />
+
+</FeatureCard>
+
+<FeatureCard img={walkingImg} alt={props.page.possibilities.cards[1].imageAlt}>
+
+### {props.page.possibilities.cards[1].title}
+
+<p>{props.page.possibilities.cards[1].body}</p>
+
+<ArrowLink to={ROUTES.start} label={props.page.possibilities.cards[1].ctaLabel} />
+
+</FeatureCard>
+
+<FeatureCard img={libraryImg} alt={props.page.possibilities.cards[2].imageAlt}>
+
+### {props.page.possibilities.cards[2].title}
+
+<p>{props.page.possibilities.cards[2].body}</p>
+
+<ArrowLink to={ROUTES.learn} label={props.page.possibilities.cards[2].ctaLabel} />
+
+</FeatureCard>
+</CardGrid>

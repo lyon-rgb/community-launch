@@ -1,0 +1,140 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { EXTERNAL_LINKS, ROUTES } from '@/config/routes';
+import {
+  ActionGroup,
+  Callout,
+  CardGrid,
+  Md,
+  MediaSplit,
+  StatCard,
+  StepCard,
+} from '@/components/ui';
+import isolationImg from '@/assets/photos/digital-billboards-isolation.jpg';
+import listeningImg from '@/assets/photos/eye-contact-two-people-table.jpg';
+import craftingImg from '@/assets/photos/people-painting-minis-table.jpg';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<p>{props.page.header.lead}</p>
+
+</header>
+
+<CardGrid cols={3} spacing="sectionLarge">
+<StatCard value={props.page.stats[0].value}>
+
+<p>{props.page.stats[0].body}</p>
+
+</StatCard>
+
+<StatCard value={props.page.stats[1].value}>
+
+<p>{props.page.stats[1].body}</p>
+
+</StatCard>
+
+<StatCard value={props.page.stats[2].value}>
+
+<p>{props.page.stats[2].body}</p>
+
+</StatCard>
+</CardGrid>
+
+<MediaSplit
+  img={isolationImg}
+  alt={props.page.noise.imageAlt}
+  eager
+>
+
+## {props.page.noise.heading}
+
+<p>{props.page.noise.body1}</p>
+
+<Md text={props.page.noise.body2} />
+
+</MediaSplit>
+
+<MediaSplit
+  img={listeningImg}
+  alt={props.page.listening.imageAlt}
+  reverse
+>
+
+## {props.page.listening.heading}
+
+<p>{props.page.listening.body1}</p>
+
+<p>{props.page.listening.body2}</p>
+
+</MediaSplit>
+
+<MediaSplit
+  img={craftingImg}
+  alt={props.page.activity.imageAlt}
+>
+
+## {props.page.activity.heading}
+
+<p>{props.page.activity.body1}</p>
+
+<p>{props.page.activity.body2}</p>
+
+</MediaSplit>
+
+## {props.page.principles.heading}
+
+<CardGrid cols={2}>
+<StepCard step={1}>
+
+### {props.page.principles.steps[0].title}
+
+<p>{props.page.principles.steps[0].body}</p>
+
+</StepCard>
+
+<StepCard step={2}>
+
+### {props.page.principles.steps[1].title}
+
+<p>{props.page.principles.steps[1].body}</p>
+
+</StepCard>
+
+<StepCard step={3}>
+
+### {props.page.principles.steps[2].title}
+
+<p>{props.page.principles.steps[2].body}</p>
+
+</StepCard>
+
+<StepCard step={4}>
+
+### {props.page.principles.steps[3].title}
+
+<p>{props.page.principles.steps[3].body}</p>
+
+</StepCard>
+</CardGrid>
+
+<Callout spacing="section">
+
+<Md text={props.page.callout} />
+
+</Callout>
+
+## {props.page.reading.heading}
+
+- <a href={EXTERNAL_LINKS.researchLoneliness}>{props.page.reading.links[0]}</a>
+- <a href={EXTERNAL_LINKS.deepConnectionNomad}>{props.page.reading.links[1]}</a>
+
+<ActionGroup
+  actions={[
+    { label: props.page.actions.primaryCta, to: ROUTES.explore, variant: 'primary' },
+    { label: props.page.actions.secondaryCta, to: ROUTES.howItWorks, variant: 'secondary' },
+  ]}
+/>

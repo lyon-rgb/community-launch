@@ -1,0 +1,159 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { ROUTES } from '@/config/routes';
+import {
+  ActionGroup,
+  ArrowLink,
+  Callout,
+  CardGrid,
+  FeatureCard,
+  Md,
+  StepCard,
+} from '@/components/ui';
+import discoverImg from '@/assets/photos/board-games-tiles.jpg';
+import gatherImg from '@/assets/photos/people-table-pizza.jpg';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<p>{props.page.header.lead1}</p>
+
+<p>{props.page.header.lead2}</p>
+
+</header>
+
+<CardGrid cols={2}>
+<FeatureCard
+step={1}
+img={discoverImg}
+alt={props.page.step1.imageAlt}
+eager
+>
+
+## {props.page.step1.title}
+
+<p>{props.page.step1.intro}</p>
+
+<p>{props.page.step1.listLead}</p>
+
+- {props.page.step1.items[0]}
+- {props.page.step1.items[1]}
+- {props.page.step1.items[2]}
+- {props.page.step1.items[3]}
+
+<p>{props.page.step1.closing}</p>
+
+</FeatureCard>
+
+<FeatureCard
+step={2}
+img={gatherImg}
+alt={props.page.step2.imageAlt}
+eager
+>
+
+## {props.page.step2.title}
+
+<p>{props.page.step2.intro}</p>
+
+<p>{props.page.step2.listLead}</p>
+
+- {props.page.step2.items[0]}
+- {props.page.step2.items[1]}
+- {props.page.step2.items[2]}
+- {props.page.step2.items[3]}
+- {props.page.step2.items[4]}
+- {props.page.step2.items[5]}
+- {props.page.step2.items[6]}
+
+<p>{props.page.step2.closing}</p>
+
+</FeatureCard>
+</CardGrid>
+
+<StepCard step={3} standalone>
+
+## {props.page.step3.title}
+
+<p>{props.page.step3.body1}</p>
+
+<p>{props.page.step3.body2}</p>
+
+<p>{props.page.step3.listLead}</p>
+
+- {props.page.step3.items[0]}
+- {props.page.step3.items[1]}
+- {props.page.step3.items[2]}
+- {props.page.step3.items[3]}
+
+</StepCard>
+
+<StepCard step={4} standalone>
+
+## {props.page.step4.title}
+
+<p>{props.page.step4.body1}</p>
+
+<p>{props.page.step4.body2}</p>
+
+<p>{props.page.step4.body3}</p>
+
+</StepCard>
+
+<Callout step={5}>
+
+## {props.page.step5.title}
+
+<p>{props.page.step5.body1}</p>
+
+<Md text={props.page.step5.body2} />
+
+<ArrowLink to={ROUTES.graduation} label={props.page.step5.linkLabel} />
+
+</Callout>
+
+## {props.page.faq.heading}
+
+<CardGrid cols={2}>
+<StepCard>
+
+### {props.page.faq.items[0].question}
+
+<p>{props.page.faq.items[0].answer}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.faq.items[1].question}
+
+<p>{props.page.faq.items[1].answer}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.faq.items[2].question}
+
+<p>{props.page.faq.items[2].answer}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.faq.items[3].question}
+
+<p>{props.page.faq.items[3].answer}</p>
+
+</StepCard>
+</CardGrid>
+
+<ActionGroup
+  actions={[
+    { label: props.page.actions.primaryCta, to: ROUTES.explore, variant: 'primary' },
+    { label: props.page.actions.secondaryCta, to: ROUTES.start, variant: 'secondary' },
+  ]}
+/>
