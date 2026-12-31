@@ -154,7 +154,7 @@ export const footerBottom = style({
 
 export const skipLink = style({
   position: 'absolute',
-  left: '-9999px',
+  insetInlineStart: '-9999px',
   top: vars.space[2],
   zIndex: 50,
   padding: `${vars.space[2]} ${vars.space[4]}`,
