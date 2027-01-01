@@ -46,18 +46,6 @@ globalStyle('body', {
   flexDirection: 'column',
 });
 
-// Expands <main> to fill available vertical space (parent is flexDirection: 'column'),
-// centers the page content within a readable container width,
-// and adds responsive side/top/bottom breathing room.
-globalStyle('main', {
-  flex: 1,
-  width: '100%',
-  maxWidth: vars.layout.maxWidth,
-  marginInline: 'auto',
-  paddingInline: vars.space[4],
-  paddingBlock: vars.space[8],
-});
-
 // Draws a high-contrast 3px keyboard focus ring around links, buttons,
 // and inputs when navigating with Tab, without showing outlines on mouse clicks.
 globalStyle(':focus-visible', {
@@ -85,7 +73,7 @@ globalStyle('p', {
   marginTop: 0,
   marginBottom: vars.space[4],
   lineHeight: vars.lineHeight.relaxed,
-  maxWidth: '65ch',
+  maxWidth: '85ch',
 });
 
 globalStyle('a', {
@@ -103,6 +91,78 @@ globalStyle('a:hover', {
 globalStyle('button, input, select, textarea', {
   font: 'inherit',
   color: 'inherit',
+});
+
+globalStyle('main img', {
+  display: 'block',
+  maxWidth: '100%',
+  height: 'auto',
+  borderRadius: vars.radius.lg,
+});
+
+// Expands <main> to fill available vertical space (parent is flexDirection: 'column'),
+// centers the page content within a readable container width,
+// and adds responsive side/top/bottom breathing room.
+globalStyle('main', {
+  flex: 1,
+  width: '100%',
+  maxWidth: vars.layout.maxWidth,
+  marginInline: 'auto',
+  paddingInline: 'clamp(1rem, 3vw, 2rem)',
+  paddingBlock: vars.space[8],
+});
+
+globalStyle('main ul, main ol', {
+  marginTop: 0,
+  marginBottom: vars.space[8],
+  paddingInlineStart: vars.space[6],
+  lineHeight: vars.lineHeight.relaxed,
+  maxWidth: '85ch',
+});
+
+globalStyle('main li + li', {
+  marginTop: vars.space[2],
+});
+
+globalStyle('main blockquote', {
+  marginInline: 0,
+  marginBlock: vars.space[6],
+  paddingInlineStart: vars.space[4],
+  paddingBlock: vars.space[2],
+  borderInlineStart: `4px solid ${vars.color.accent}`,
+  color: vars.color.textMuted,
+  fontStyle: 'italic',
+  maxWidth: '75ch',
+});
+
+globalStyle('main hr', {
+  border: 0,
+  borderTop: `1px solid ${vars.color.borderMuted}`,
+  marginBlock: vars.space[8],
+});
+
+globalStyle('main code', {
+  fontFamily:
+    vars.font.mono ?? 'ui-monospace, SFMono-Regular, Menlo, monospace',
+  fontSize: '0.9em',
+  backgroundColor: vars.color.bgSurface,
+  paddingInline: '0.35em',
+  paddingBlock: '0.15em',
+  borderRadius: vars.radius.sm,
+});
+
+globalStyle('main pre', {
+  backgroundColor: vars.color.bgSurface,
+  padding: vars.space[4],
+  borderRadius: vars.radius.md,
+  overflowX: 'auto',
+  marginBlock: vars.space[6],
+});
+
+globalStyle('main pre code', {
+  backgroundColor: 'transparent',
+  padding: 0,
+  fontSize: vars.fontSize.sm,
 });
 
 // ================ A11y general preferences ================
@@ -189,3 +249,38 @@ globalStyle('button, [role="button"], [data-surface-elevated]', {
     },
   },
 });
+
+// ================ i18n adjustments ================
+// Give dense Chinese (CJK) characters extra vertical breathing room
+globalStyle(':lang(zh)', {
+  lineHeight: 1.7,
+  wordBreak: 'normal',
+});
+
+// Do not artificially slant ZH characters
+globalStyle(':lang(zh) em, :lang(zh) i, :lang(zh) blockquote', {
+  fontStyle: 'normal',
+});
+
+globalStyle(':lang(zh) em, :lang(zh) i', {
+  fontWeight: 600,
+});
+
+// Prevent Arabic ascenders/diacritics from clipping on tight line-heights
+globalStyle(':lang(ar)', {
+  lineHeight: 1.65,
+});
+
+// Appends a directional arrow after any link with `data-arrow`
+globalStyle('a[data-arrow]::after', {
+  content: '" →"',
+  display: 'inline-block',
+  marginInlineStart: '0.25em',
+});
+
+// Automatically points left in Arabic / RTL layouts
+globalStyle('[dir="rtl"] a[data-arrow]::after', {
+  content: '" ←"',
+});
+
+import './print.css';

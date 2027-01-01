@@ -1,28 +1,40 @@
 import { getCollection } from 'astro:content';
-import { defaultLocale, type Locale } from '@/config/i18n';
+import { allLocales, defaultLocale } from '@/config/i18n';
 
 /**
  * Generates `getStaticPaths` entries for every published MDX page across all locales.
- * Maps `en/home.mdx` -> `/` and `es/home.mdx` -> `/es/`, while `en/mission.mdx` -> `/mission/`.
+ *
+ * How URL mapping works:
+ * - `home.mdx` + `en` (`defaultLocale`) -> `/`
+ * - `home.mdx` + `es`                   -> `/es/`
+ * - `mission.mdx` + `en`                -> `/mission/`
+ * - `mission.mdx` + `es`                -> `/es/mission/`
+ *
+ * Because TypeScript guarantees every locale has identical translation keys at compile
+ * time, every locale renders the same shared MDX layout without runtime fallback checks.
  */
 export async function getPageStaticPaths() {
+  // Fetch all published shared MDX pages (e.g., `home`, `mission`, `how-it-works`), content.config.ts defines `pages`
   const entries = await getCollection(
-    // See content.config.ts that defines this 'pages'
     'pages',
     ({ data }) => data.status === 'published',
   );
 
-  return entries.map((entry) => {
-    const [locale, ...rest] = entry.id.split('/') as [Locale, ...string[]];
-    const pageSlug = rest.join('/');
-
-    return {
+  // Cross-join every locale with every published page to generate all static routes.
+  return allLocales.flatMap((locale) =>
+    entries.map((entry) => ({
       params: {
+        // Omit the `[...locale]` URL prefix for the default locale (`en` -> `/`),
+        // while keeping prefixes for all other locales (`es` -> `/es/`).
         locale: locale === defaultLocale ? undefined : locale,
-        // We want the "home" content page to be on the root
-        slug: pageSlug === 'home' ? undefined : pageSlug,
+        // Map `home.mdx` (`entry.id === 'home'`) to the root path (`undefined`),
+        // and use the filename slug for all other pages (e.g., `'mission'`).
+        slug: entry.id === 'home' ? undefined : entry.id,
       },
-      props: { entry },
-    };
-  });
+      props: {
+        entry,
+        locale,
+      },
+    })),
+  );
 }

@@ -3,7 +3,8 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
- * Localized long-form pages stored under `src/content/pages/<locale>/<slug>.mdx`.
+ * Shared layout-driven MDX pages stored once under `src/content/pages/<slug>.mdx`.
+ * Each page's localized `title` and `summary` live under `t.pages[entry.id]` in `src/config/locales/`.
  *
  * Future CMS note: This Zod schema acts as a build-time guardrail. If we later swap
  * `loader: glob(...)` for a headless CMS loader (e.g., Ghost CMS), this same schema
@@ -14,8 +15,7 @@ import { z } from 'astro/zod';
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
   schema: z.object({
-    title: z.string(),
-    summary: z.string(),
+    // Controls whether Astro pre-renders this page into the production build.
     status: z.enum(['draft', 'published']).default('draft'),
   }),
 });

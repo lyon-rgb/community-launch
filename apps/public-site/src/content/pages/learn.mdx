@@ -1,0 +1,80 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { ROUTES } from '@/config/routes';
+import { ArrowLink, Callout, CardGrid, FeatureCard, Md } from '@/components/ui';
+import libraryImg from '@/assets/photos/library-tables-empty.jpg';
+import publicParkImg from '@/assets/photos/public-park-people.jpg';
+import picnicImg from '@/assets/photos/picnic.jpg';
+import crossroadsImg from '@/assets/photos/crossroads.jpg';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<p>{props.page.header.lead}</p>
+
+</header>
+
+<CardGrid cols={2}>
+<FeatureCard
+  img={libraryImg}
+  alt={props.page.cards[0].imageAlt}
+  eager
+>
+
+## {props.page.cards[0].title}
+
+<p>{props.page.cards[0].body}</p>
+
+<ArrowLink to={ROUTES.library} label={props.page.cards[0].ctaLabel} />
+
+</FeatureCard>
+
+<FeatureCard
+  img={publicParkImg}
+  alt={props.page.cards[1].imageAlt}
+  eager
+>
+
+## {props.page.cards[1].title}
+
+<p>{props.page.cards[1].body}</p>
+
+<ArrowLink to={ROUTES.safety} label={props.page.cards[1].ctaLabel} />
+
+</FeatureCard>
+
+<FeatureCard
+  img={picnicImg}
+  alt={props.page.cards[2].imageAlt}
+>
+
+## {props.page.cards[2].title}
+
+<p>{props.page.cards[2].body}</p>
+
+<ArrowLink to={ROUTES.socialConnection} label={props.page.cards[2].ctaLabel} />
+
+</FeatureCard>
+
+<FeatureCard
+  img={crossroadsImg}
+  alt={props.page.cards[3].imageAlt}
+>
+
+## {props.page.cards[3].title}
+
+<p>{props.page.cards[3].body}</p>
+
+<ArrowLink to={ROUTES.otherOptions} label={props.page.cards[3].ctaLabel} />
+
+</FeatureCard>
+</CardGrid>
+
+<Callout spacing="none">
+
+<Md inline text={props.page.callout.body} />{' '}<ArrowLink to={ROUTES.howItWorks} label={props.page.callout.linkLabel} />
+
+</Callout>

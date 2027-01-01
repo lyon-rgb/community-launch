@@ -27,7 +27,7 @@ Neighborhood and interests
 ## Core principles
 
 - Recurrence over novelty
-- Small groups of approximately 3–12 people
+- Small groups of approximately 3-12 people
 - Three to six people is usually enough to begin
 - Contribution over passive consumption
 - Local ownership over platform dependency
@@ -119,17 +119,25 @@ The following is not a complete listing, but some examples:
 
 ## Internationalization
 
-The initial supported locales are English and Spanish:
+The supported locales are English, Spanish, Arabic (RTL), and Simplified Chinese:
 
 ```txt
-/      # English
+/      # English (default)
 /es/   # Spanish
+/ar/   # Arabic (right-to-left)
+/zh/   # Simplified Chinese
 ```
 
-Public-site MDX content lives in:
+Shared public-site MDX page layouts live in:
 
 ```txt
 apps/public-site/src/content/pages/
+```
+
+Localized copy and page metadata live in modular TypeScript dictionaries under:
+
+```txt
+apps/public-site/src/config/locales/<locale>/
 ```
 
 Each language switch must navigate to an equivalent translated page whenever that translation exists.
@@ -177,3 +185,19 @@ Primary measures:
 | Group continuity   | A recurring group continues meeting over time                         |
 | Local contribution | Useful additions to places, guides, or resource commons               |
 | Graduation         | Stable groups move to independently owned coordination tools          |
+
+## Domain & Application Routing Boundaries
+
+Community Launch separates its static public marketing and guide site from its interactive web application using dedicated hostnames rather than a `/app/` subpath:
+
+| Hostname                                            | Application                           | Hosting & Routing                         | Purpose                                                                                                |
+| :-------------------------------------------------- | :------------------------------------ | :---------------------------------------- | :----------------------------------------------------------------------------------------------------- |
+| **`communitylaunch.app`**                           | `apps/public-site` (Astro SSG)        | AWS S3 + CloudFront                       | Public landing pages, localized neighborhood/venue guides, mission, safety resources, and SEO sitemap. |
+| **`app.communitylaunch.app`**                       | `apps/community-app` (TanStack Start) | Dedicated AWS compute / CloudFront origin | Authenticated group management, proposals, member check-ins, and app APIs (`/api/*`).                  |
+| **`notifications.communitylaunch.app`** _(Planned)_ | Transactional Email                   | Amazon SES (`MAIL FROM` subdomain)        | Isolated transactional email reputation for RSVP reminders and account notifications.                  |
+
+### Why Subdomain Separation Over `/app/` Subpath
+
+1. **Simplified CloudFront & CDN Routing:** Each application owns its own DNS `A` Alias record and CloudFront distribution without ordered multi-origin path behaviors (`/app/*` vs. `/*`) or router base-path rewrites.
+2. **Cookie & Security Isolation:** Session cookies are scoped strictly to `app.communitylaunch.app`, preventing authenticated cookies from being sent on static asset requests to `communitylaunch.app` and reducing cross-application XSS exposure.
+3. **Independent Deployments:** Backend releases, scaling, or maintenance on `app.communitylaunch.app` never touch static CDN caching or `robots.txt` rules on the root domain.

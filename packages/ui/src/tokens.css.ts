@@ -18,6 +18,7 @@ export const vars = createGlobalThemeContract(
       accentHover: 'color-accent-hover',
       accentText: 'color-accent-text',
       focusRing: 'color-focus-ring',
+      logoOutline: 'color-logo-outline',
     },
     font: {
       body: 'font-body',
@@ -104,7 +105,7 @@ const sharedScale = {
     full: '9999px',
   },
   layout: {
-    maxWidth: '68rem',
+    maxWidth: '98rem',
   },
 };
 

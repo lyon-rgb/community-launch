@@ -1,0 +1,54 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { EXTERNAL_LINKS, ROUTES } from '@/config/routes';
+import { ActionGroup, Callout, CardGrid, Md, StepCard } from '@/components/ui';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<p>{props.page.header.lead}</p>
+
+</header>
+
+<CardGrid cols={2}>
+<StepCard>
+
+## {props.page.ask.title}
+
+- {props.page.ask.items[0]}
+- {props.page.ask.items[1]}
+- {props.page.ask.items[2]}
+- {props.page.ask.items[3]}
+- {props.page.ask.items[4]}
+
+</StepCard>
+
+<StepCard>
+
+## {props.page.pitch.title}
+
+<p>{props.page.pitch.intro}</p>
+
+- <Md inline text={props.page.pitch.items[0]} />
+- <Md inline text={props.page.pitch.items[1]} />
+- <Md inline text={props.page.pitch.items[2]} />
+- <Md inline text={props.page.pitch.items[3]} />
+
+</StepCard>
+</CardGrid>
+
+<Callout spacing="section">
+
+<Md text={props.page.callout} />
+
+</Callout>
+
+<ActionGroup
+  actions={[
+    { label: props.page.actions.primaryCta, href: EXTERNAL_LINKS.findLibraries, variant: 'primary' },
+    { label: props.page.actions.secondaryCta, to: ROUTES.learn, variant: 'secondary' },
+  ]}
+/>

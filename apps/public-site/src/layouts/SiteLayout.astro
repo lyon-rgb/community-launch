@@ -11,20 +11,23 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const { locale, t, switchLocaleHref } = createI18nContext(Astro);
+const { locale, t, switchLocaleHref, dir } = createI18nContext(Astro);
 
 const siteOrigin = Astro.site ?? Astro.url.origin;
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
     <title>{title} | {t.site.title}</title>
+    {description && <meta property="og:description" content={description} />}
 
     {/* Render the SEO summary snippet only when the page provides a `description` prop */}
     {description && <meta name="description" content={description} />}
@@ -68,11 +71,18 @@ const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
         saved || (systemDark ? 'dark' : 'light');
     })();
     </script>
+    {/* Open Graph / Social Link Previews */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.site.title} />
+    <meta property="og:title" content={`${title} | ${t.site.title}`} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <a href="#main-content" class={navStyles.skipLink}>{t.nav.skipToContent}</a>
     <Header />
-    <main id="main-content" tabindex="-1">
+    <main id="main-content">
       <slot />
     </main>
     <Footer />

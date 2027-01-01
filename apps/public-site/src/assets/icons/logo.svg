@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<svg
+  width="180mm"
+  height="180mm"
+  version="1.1"
+  viewBox="0 0 180 180"
+  xml:space="preserve"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title>Community Launch Logo</title>
+  <g transform="matrix(.26458 0 0 .26458 201.15 -70.49)">
+    <g transform="translate(-686.89,414.04)" fill="#9900f6">
+      <path
+        d="m190.52 49.348c-54.518 0.05701-106.82 34.603-128.65 84.491-23.164 50.096-13.558 113.12 23.698 153.89 34.828 40.021 92.879 57.316 143.97 43.134 24.5-6.5 46.8-18.8 63.2-35.8-56.5 8.2-111.2-28.5-124.84-70.86-14.506-46.092 4.2528-99.937 44.368-126.93 22.4-15.6 49.5-22.4 76.2-18.2-27.8-21.5-62.6-32.2-97.946-29.724z"
+      />
+      <path d="m293.21 335.22h190.98v-37.238h-190.98z" />
+    </g>
+    <g transform="matrix(0,1.3339,-1,0,-58.466,73.522)">
+      <path d="m293.21 335.22h190.98v-37.238h-190.98z" fill="#9900f6" />
+    </g>
+    <g
+      transform="matrix(2.3368 0 0 2.3368 -397.79 469.03)"
+      stroke="#000"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+    >
+      <g>
+        <path
+          id="body"
+          d="m50 5c9 17 12 49 7 83-3 5-11 5-14 0-5-34-2-66 7-83z"
+        />
+        <path id="fin-left" d="m40 64c-14 7-19 22-15 39 3-12 9-19 17-18z" />
+        <path id="fin-right" d="m60 64c14 7 19 22 15 39-3-12-9-19-17-18z" />
+      </g>
+      <g id="portholes" fill="#fff">
+        <circle cx="50" cy="36" r="4.8" />
+        <circle cx="50" cy="52" r="3.8" />
+        <circle cx="50" cy="65" r="3" />
+      </g>
+    </g>
+  </g>
+</svg>

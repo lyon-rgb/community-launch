@@ -6,10 +6,10 @@ allowBuilds:
   esbuild: true
 
 catalogMode: strict
-cleanupUnusedCatalogs: true
 
 catalog:
   "@astrojs/check": ^0.9.12
+  "@astrojs/sitemap": ^3.7.8
   "@biomejs/biome": 2.6.11
   "@cspell/dict-es-es": ^3.0.10
   "@types/react": ^19.3.4
@@ -19,6 +19,7 @@ catalog:
   cspell: ^10.7.0
   "react": ^19.3.1
   "react-dom": ^19.3.1
+  marked: ^18.4.5
   typescript: ^6.0.3
   "vitest": ^5.1.2
 overrides:

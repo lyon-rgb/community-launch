@@ -1,0 +1,197 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { ROUTES } from '@/config/routes';
+import {
+  ActionGroup,
+  Callout,
+  CardGrid,
+  Md,
+  MediaSplit,
+  StatCard,
+  StepCard,
+} from '@/components/ui';
+import groupImg from '@/assets/photos/board-games-life.jpg';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<p>{props.page.header.lead1}</p>
+
+<p>{props.page.header.lead2}</p>
+
+</header>
+
+<CardGrid cols={3} spacing="sectionLarge">
+<StatCard value={props.page.stats[0].value}>
+
+<p>{props.page.stats[0].body}</p>
+
+</StatCard>
+
+<StatCard value={props.page.stats[1].value}>
+
+<p>{props.page.stats[1].body}</p>
+
+</StatCard>
+
+<StatCard value={props.page.stats[2].value}>
+
+<p>{props.page.stats[2].body}</p>
+
+</StatCard>
+</CardGrid>
+
+<MediaSplit
+  img={groupImg}
+  alt={props.page.readiness.imageAlt}
+  eager
+>
+
+## {props.page.readiness.heading}
+
+<p>{props.page.readiness.intro}</p>
+
+- {props.page.readiness.items[0]}
+- {props.page.readiness.items[1]}
+- {props.page.readiness.items[2]}
+- {props.page.readiness.items[3]}
+- {props.page.readiness.items[4]}
+- {props.page.readiness.items[5]}
+
+</MediaSplit>
+
+## {props.page.tools.heading}
+
+<p>{props.page.tools.intro}</p>
+
+<CardGrid cols={2}>
+<StepCard>
+
+### {props.page.tools.cards[0].title}
+
+<Md text={props.page.tools.cards[0].bestIf} />
+
+<Md text={props.page.tools.cards[0].body} />
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.tools.cards[1].title}
+
+<Md text={props.page.tools.cards[1].bestIf} />
+
+<p>{props.page.tools.cards[1].body}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.tools.cards[2].title}
+
+<Md text={props.page.tools.cards[2].bestIf} />
+
+<p>{props.page.tools.cards[2].body}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.tools.cards[3].title}
+
+<Md text={props.page.tools.cards[3].bestIf} />
+
+<p>{props.page.tools.cards[3].body}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.tools.cards[4].title}
+
+<Md text={props.page.tools.cards[4].bestIf} />
+
+<p>{props.page.tools.cards[4].body}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.tools.cards[5].title}
+
+<Md text={props.page.tools.cards[5].bestIf} />
+
+<p>{props.page.tools.cards[5].body}</p>
+
+</StepCard>
+</CardGrid>
+
+## {props.page.beforeMoving.heading}
+
+<p>{props.page.beforeMoving.intro}</p>
+
+<CardGrid cols={3} spacing="sectionLarge">
+<StepCard step={1}>
+
+### {props.page.beforeMoving.steps[0].title}
+
+<p>{props.page.beforeMoving.steps[0].body}</p>
+
+</StepCard>
+
+<StepCard step={2}>
+
+### {props.page.beforeMoving.steps[1].title}
+
+<p>{props.page.beforeMoving.steps[1].body}</p>
+
+</StepCard>
+
+<StepCard step={3}>
+
+### {props.page.beforeMoving.steps[2].title}
+
+<p>{props.page.beforeMoving.steps[2].body}</p>
+
+</StepCard>
+
+<StepCard step={4}>
+
+### {props.page.beforeMoving.steps[3].title}
+
+<p>{props.page.beforeMoving.steps[3].body}</p>
+
+</StepCard>
+
+<StepCard step={5}>
+
+### {props.page.beforeMoving.steps[4].title}
+
+<p>{props.page.beforeMoving.steps[4].body}</p>
+
+</StepCard>
+
+<StepCard step={6}>
+
+### {props.page.beforeMoving.steps[5].title}
+
+<p>{props.page.beforeMoving.steps[5].body}</p>
+
+</StepCard>
+</CardGrid>
+
+<Callout spacing="sectionLarge">
+
+<Md text={props.page.callout} />
+
+</Callout>
+
+<ActionGroup
+  actions={[
+    { label: props.page.actions.primaryCta, to: ROUTES.explore, variant: 'primary' },
+    { label: props.page.actions.secondaryCta, to: ROUTES.start, variant: 'secondary' },
+  ]}
+/>

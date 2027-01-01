@@ -6,6 +6,8 @@ The goal is to make it easier for people to find or start a low-cost local gathe
 
 ## What the project aims to provide
 
+Loosely inspired by civic and project crowdfunding platforms like Kickstarter, ioby, and Spacehive, Community Launch replaces money progress bars with **people-based participation bars**—an idea moves forward once enough local neighbors (usually three to six) pledge to show up, contribute a small role or item, and pick a recurring time.
+
 - **Small groups:** Find or start a recurring local gathering.
 - **Neighborhood rituals:** Create simple activities people can return to.
 - **Third places:** Discover welcoming spaces such as libraries, cafés, parks, and community centers.
@@ -34,7 +36,7 @@ For the planned tools and infrastructure, see [the tech stack](docs/tech-stack.m
 
 ## Contributing and support
 
-Contribution guidelines and a support process will be added as the project takes shape. Until then, use the repository’s issue tracker to report a problem or propose an idea.
+Contribution guidelines and a support process will be added as the project takes shape. Until then, use the repository's issue tracker to report a problem or propose an idea.
 
 ## Maintainer
 
@@ -42,4 +44,4 @@ Maintained by the Community Launch project owner. Contributors will be acknowled
 
 ## License
 
-See [LICENSE](LICENSE) for the repository’s license.
+See [LICENSE](LICENSE) for the repository's license.

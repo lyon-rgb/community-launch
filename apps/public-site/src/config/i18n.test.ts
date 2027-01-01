@@ -21,7 +21,7 @@ describe('createI18nContext', () => {
   it('builds unprefixed paths for default locale (en)', () => {
     const i18n = createI18nContext({
       currentLocale: 'en',
-      url: new URL('https://communitylaunch.org'),
+      url: new URL('https://communitylaunch.app'),
     });
 
     expect(i18n.locale).toBe('en');
@@ -33,8 +33,10 @@ describe('createI18nContext', () => {
     // Switching from `/` to Spanish prefixes `/es/`
     expect(i18n.switchLocaleHref('es')).toBe('/es/');
     // Alternates list excludes the currently active locale (`en`)
-    expect(i18n.alternates).toHaveLength(1);
+    expect(i18n.alternates).toHaveLength(3);
     expect(i18n.alternates[0]?.[0]).toBe('es');
+    expect(i18n.alternates[1]?.[0]).toBe('ar');
+    expect(i18n.alternates[2]?.[0]).toBe('zh');
   });
 
   it('builds /es/ prefixed paths and switches back to English cleanly', () => {

@@ -1,0 +1,51 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { ActionGroup, Callout, CardGrid, Md, StepCard } from '@/components/ui';
+import { EXTERNAL_LINKS, ROUTES } from '@/config/routes';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<p>{props.page.header.lead}</p>
+
+</header>
+
+<CardGrid cols={2}>
+<StepCard>
+
+## {props.page.github.title}
+
+<p>{props.page.github.body}</p>
+
+<a href={EXTERNAL_LINKS.openSourceIssues} data-arrow>{props.page.github.linkLabel}</a>
+
+</StepCard>
+
+<StepCard>
+
+## {props.page.email.title}
+
+<p>{props.page.email.body}</p>
+
+<Md text={props.page.email.note} />
+
+<Md text={props.page.email.address} />
+
+</StepCard>
+</CardGrid>
+
+<Callout spacing="sectionLarge">
+
+<Md text={props.page.callout} />
+
+</Callout>
+
+<ActionGroup
+  actions={[
+    { label: props.page.actions.primaryCta, href: EXTERNAL_LINKS.openSource, variant: 'primary' },
+    { label: props.page.actions.secondaryCta, to: ROUTES.mission, variant: 'secondary' },
+  ]}
+/>

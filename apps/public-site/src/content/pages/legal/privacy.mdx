@@ -1,0 +1,92 @@
+---
+status: published
+---
+import { layoutStyles } from '@community-launch/ui';
+import { ActionGroup, Callout, CardGrid, Md, StepCard } from '@/components/ui';
+import { ROUTES } from '@/config/routes';
+
+<header class={layoutStyles.pageHeader}>
+
+# {props.page.header.heading}
+
+<Md text={props.page.header.updated} />
+
+<p>{props.page.header.lead}</p>
+
+</header>
+
+<Callout spacing="section">
+
+<Md text={props.page.calloutTop} />
+
+</Callout>
+
+<CardGrid cols={2}>
+<StepCard>
+
+## {props.page.browsing.title}
+
+<p>{props.page.browsing.intro}</p>
+
+<Md text={props.page.browsing.body} />
+
+</StepCard>
+
+<StepCard>
+
+## {props.page.accounts.title}
+
+<p>{props.page.accounts.intro}</p>
+
+<Md text={props.page.accounts.body} />
+
+</StepCard>
+</CardGrid>
+
+## {props.page.listings.heading}
+
+<Md text={props.page.listings.intro} />
+
+- {props.page.listings.items[0]}
+- <Md inline text={props.page.listings.items[1]} />
+
+## {props.page.providers.heading}
+
+<Md text={props.page.providers.body} />
+
+## {props.page.contactSection.heading}
+
+<CardGrid cols={2} spacing="sectionLarge">
+<StepCard>
+
+### {props.page.contactSection.safety.title}
+
+<p>{props.page.contactSection.safety.body1}</p>
+
+<p>{props.page.contactSection.safety.body2}</p>
+
+</StepCard>
+
+<StepCard>
+
+### {props.page.contactSection.deletion.title}
+
+<Md text={props.page.contactSection.deletion.body1} />
+
+<p>{props.page.contactSection.deletion.body2}</p>
+
+</StepCard>
+</CardGrid>
+
+<Callout spacing="sectionLarge">
+
+<Md text={props.page.calloutBottom} />
+
+</Callout>
+
+<ActionGroup
+  actions={[
+    { label: props.page.actions.primaryCta, to: ROUTES.terms, variant: 'primary' },
+    { label: props.page.actions.secondaryCta, to: ROUTES.contact, variant: 'secondary' },
+  ]}
+/>

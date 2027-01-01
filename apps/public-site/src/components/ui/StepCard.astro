@@ -1,0 +1,21 @@
+---
+import { cardStyles, layoutStyles } from '@community-launch/ui';
+
+interface Props {
+  /** Optional circular step number rendered inline beside the card's heading (e.g., `1`, `2`, `3`). */
+  step?: number;
+  /** Adds bottom section spacing when rendering a single card outside of `<CardGrid>`. */
+  standalone?: boolean;
+  /** Optional scoped CSS class name(s) appended to the card container for page-specific overrides. */
+  class?: string;
+}
+
+const { step, standalone = false, class: className } = Astro.props;
+---
+
+<div
+  class:list={[cardStyles.base, standalone && layoutStyles.section, className]}
+>
+  {step !== undefined && <span class={cardStyles.stepBadge}>{step}</span>}
+  <slot />
+</div>
